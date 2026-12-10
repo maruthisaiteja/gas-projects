@@ -1,0 +1,365 @@
+{
+  "company": {
+    "name": "GSA PROJECTS",
+    "legalName": "GSA Projects",
+    "certificationLine": "An ISO 9001:2015, 14001:2015, 45001:2018 Certified Company",
+    "category": "Real Estate Builders, Civil Construction & Infrastructure Engineering",
+    "establishedYear": 2015,
+    "yearsInBusiness": "12+ Years",
+    "tagline": "Engineering Excellence. Structuring the Future. Building the Nation.",
+    "subTagline": "Advanced Machinery Solutions for Large-Scale Projects",
+    "hours": {
+      "weekdays": "Monday – Saturday, 9:30 AM – 7:30 PM",
+      "sunday": "Closed"
+    },
+    "logo": "/logo.png",
+    "logoLight": "/logo-light.png",
+    "social": {
+      "instagram": "https://www.instagram.com/gsaprojects19/",
+      "instagramHandle": "@gsaprojects19",
+      "facebook": "Gsaprojects",
+      "maps": "https://www.google.com/maps/place/GSA+PROJECTS/@16.1174793,80.929335,17z/",
+      "whatsapp": "https://wa.me/918978467555"
+    },
+    "contact": {
+      "primaryWhatsapp": "918978467555",
+      "phones": [
+        {
+          "label": "Challapalli Branch & Project Desk",
+          "display": "+91 89784 67555",
+          "tel": "+918978467555"
+        },
+        {
+          "label": "Vijayawada Headquarters",
+          "display": "+91 88858 83349",
+          "tel": "+918885883349"
+        }
+      ],
+      "emails": [
+        "info@gsaprojects.in",
+        "gsaprojects99@gmail.com"
+      ],
+      "offices": [
+        {
+          "id": "vijayawada-hq",
+          "name": "Vijayawada Headquarters",
+          "address": "9-123/1, 2nd Ln, Enikepadu, Vijayawada, AP - 521008",
+          "role": "Corporate Engineering, Structural Planning & Tenders",
+          "phone": "+91 88858 83349"
+        },
+        {
+          "id": "challapalli-branch",
+          "name": "Challapalli Branch",
+          "address": "Door no, 16-145, Agraharam 3rd road, Challapalli, Andhra Pradesh 521126",
+          "role": "Krishna Delta Operations & Heavy Machinery Dispatch",
+          "phone": "+91 89784 67555",
+          "coordinates": {
+            "lat": 16.1174793,
+            "lng": 80.929335
+          }
+        }
+      ]
+    }
+  },
+  "hero": {
+    "chapterLabel": "01",
+    "eyebrow": "ISO 9001 · 14001 · 45001 CERTIFIED INFRASTRUCTURE",
+    "headline": "Engineering Excellence. Structuring the Future.",
+    "subheadline": "Civil construction, national highways & bridges, pre-engineered steel infrastructure, and owned heavy machinery fleets across Andhra Pradesh.",
+    "ctaLabel": "Get a Quote",
+    "isoBadges": [
+      "ISO 9001:2015 Quality",
+      "ISO 14001:2015 Environment",
+      "ISO 45001:2018 Safety"
+    ]
+  },
+  "certifiedTrust": {
+    "chapterLabel": "02",
+    "title": "Triple-Certified Discipline Across Every Site",
+    "subtitle": "Audited management systems governing material tolerances, environmental stewardship, and zero-compromise site safety.",
+    "rings": [
+      {
+        "code": "ISO 9001:2015",
+        "pillar": "Quality",
+        "headline": "Precision QA/QC & Material Integrity",
+        "description": "Structured concrete batching audits, soil compaction testing, technical documentation, and repeatable handover quality across civil and PEB builds.",
+        "metricValue": "100%",
+        "metricLabel": "Documented QA Logs"
+      },
+      {
+        "code": "ISO 14001:2015",
+        "pillar": "Environment",
+        "headline": "Responsible Earthwork & Resource Stewardship",
+        "description": "Controlled excavation grading, dust suppression, rainwater-conscious canal & site drainage engineering, and sustainable material planning.",
+        "metricValue": "14001",
+        "metricLabel": "Environmental Standard"
+      },
+      {
+        "code": "ISO 45001:2018",
+        "pillar": "Safety",
+        "headline": "Zero-Harm Machinery & Site Operations",
+        "description": "Trained equipment operators, preventive fleet maintenance, rigging verification, and strict occupational health protocols across every shift.",
+        "metricValue": "45001",
+        "metricLabel": "OH&S Standard"
+      }
+    ]
+  },
+  "services": {
+    "chapterLabel": "03",
+    "title": "Nine Integrated Engineering Disciplines",
+    "subtitle": "Drag the glass orbit ring or select any discipline to inspect machinery, deliverables, and execution scope.",
+    "items": [
+      {
+        "id": "earthwork",
+        "code": "S-01",
+        "title": "Earthwork & Excavation",
+        "shortDesc": "Bulk soil cutting, trenching, and embankment grading powered by an owned excavator fleet.",
+        "deliverables": [
+          "Deep excavation & canal shaping",
+          "Subgrade compaction & leveling",
+          "Tipper haulage coordination"
+        ],
+        "machinery": "Green Hydraulic Excavators · Tippers · Rollers"
+      },
+      {
+        "id": "civil-construction",
+        "code": "S-02",
+        "title": "Civil Construction",
+        "shortDesc": "End-to-end civil contracting with disciplined scheduling and technical documentation.",
+        "deliverables": [
+          "Foundations, retaining walls & culverts",
+          "M-grade concrete batching & curing",
+          "ISO-audited site supervision"
+        ],
+        "machinery": "Concrete Batching Plants · Transit Mixers"
+      },
+      {
+        "id": "structural-engineering",
+        "code": "S-03",
+        "title": "Structural Engineering",
+        "shortDesc": "Load-engineered RCC and steel framing verified for long-span resilience.",
+        "deliverables": [
+          "RCC column, beam & lintel framing",
+          "Rebar detailing & cube strength QA",
+          "Heavy industrial plinths"
+        ],
+        "machinery": "Total Station Survey · Lab Cube Testing"
+      },
+      {
+        "id": "highways-bridges",
+        "code": "S-04",
+        "title": "National Highways & Major Bridges",
+        "shortDesc": "High-load transit corridors, concrete viaduct piers, and lined canal works.",
+        "deliverables": [
+          "GSB/WMM sub-base & carriageway paving",
+          "Multi-span bridge substructures & decks",
+          "Concrete irrigation canal lining"
+        ],
+        "machinery": "Asphalt & Concrete Pavers · Heavy Cranes"
+      },
+      {
+        "id": "land-development",
+        "code": "S-05",
+        "title": "Land & Site Development",
+        "shortDesc": "Transforming raw acreage into fully graded, utility-ready development plots.",
+        "deliverables": [
+          "Topographical clearing & cut-and-fill",
+          "Internal road networks & stormwater drains",
+          "Boundary & perimeter engineering"
+        ],
+        "machinery": "Graders · Excavators · Compactors"
+      },
+      {
+        "id": "residential-commercial",
+        "code": "S-06",
+        "title": "Residential & Commercial Complexes",
+        "shortDesc": "Turnkey multi-story residences and commercial buildings from plinth to finish.",
+        "deliverables": [
+          "High-rise RCC superstructures",
+          "Facade masonry & MEP integration",
+          "On-schedule turnkey handover"
+        ],
+        "machinery": "Hoists · Concrete Pumps · Precision Survey"
+      },
+      {
+        "id": "industrial-peb",
+        "code": "S-07",
+        "title": "Industrial Infrastructure & PEB",
+        "shortDesc": "Clear-span Pre-Engineered Buildings, structural steel fabrication, and industrial slabs.",
+        "deliverables": [
+          "Tapered portal frames & truss erection",
+          "High-load industrial RCC flooring",
+          "Roofing, cladding & crane bays"
+        ],
+        "machinery": "Mobile Erection Cranes · Steel Fabrication Rig"
+      },
+      {
+        "id": "architectural-solutions",
+        "code": "S-08",
+        "title": "Architectural Solutions",
+        "shortDesc": "Functional spatial design aligned with structural efficiency and site orientation.",
+        "deliverables": [
+          "2D/3D working drawings & elevation plans",
+          "Material & facade specification",
+          "Code-compliant space optimization"
+        ],
+        "machinery": "CAD/BIM Engineering Workflow"
+      },
+      {
+        "id": "heavy-machinery",
+        "code": "S-09",
+        "title": "Heavy Equipment & Machinery Solutions",
+        "shortDesc": "Direct fleet deployment for large-scale infrastructure and private-sector projects.",
+        "deliverables": [
+          "Multi-unit hydraulic excavator dispatch",
+          "On-site batching & tipper logistics",
+          "Certified operators & maintenance crew"
+        ],
+        "machinery": "Owned Excavator Fleet · Batching & Haulage"
+      }
+    ]
+  },
+  "howWeBuild": {
+    "chapterLabel": "04",
+    "title": "From Blueprint Datum to Handover",
+    "subtitle": "Every structure moves through five controlled engineering checkpoints marked by transparent technical sign-off.",
+    "steps": [
+      {
+        "tag": "TAG 01 · SURVEY & GEOTECH",
+        "title": "Topographical Datum & Soil Profiling",
+        "detail": "Site clearing, total-station benchmarking, and excavation grading to design elevation."
+      },
+      {
+        "tag": "TAG 02 · SUBSTRUCTURE",
+        "title": "Deep Footings & RCC Foundations",
+        "detail": "Reinforced plinths, bridge piers, and compacted sub-bases verified against ISO 9001 tolerances."
+      },
+      {
+        "tag": "TAG 03 · BUILD-LINE FRAME",
+        "title": "PEB Steel Trusses & Superstructure",
+        "detail": "Precision erection of structural steel spans or multi-story RCC lintel and column grids."
+      },
+      {
+        "tag": "TAG 04 · QA/QC & SAFETY",
+        "title": "Batching Audits & 45001 Verification",
+        "detail": "Concrete cube testing, weld inspection, and safety compliance sign-offs at every pour."
+      },
+      {
+        "tag": "TAG 05 · COMMISSIONING",
+        "title": "As-Built Documentation & Handover",
+        "detail": "Final architectural finishing, utility checks, and structured handover across Andhra Pradesh."
+      }
+    ]
+  },
+  "projectsImpact": {
+    "chapterLabel": "05",
+    "title": "Built for Decades Across Andhra Pradesh",
+    "subtitle": "Verified operational foundation serving government, corporate, and private-sector infrastructure from Vijayawada to Challapalli.",
+    "counters": [
+      {
+        "id": "years",
+        "value": 12,
+        "suffix": "+",
+        "label": "Years",
+        "note": "Operational experience"
+      },
+      {
+        "id": "services",
+        "value": 9,
+        "suffix": "",
+        "label": "Service Pillars",
+        "note": "Earthwork to Turnkey RCC"
+      },
+      {
+        "id": "iso",
+        "value": 3,
+        "suffix": "",
+        "label": "ISO Certifications",
+        "note": "9001 · 14001 · 45001"
+      },
+      {
+        "id": "since",
+        "value": 2015,
+        "suffix": "",
+        "label": "Since 2015",
+        "note": "Established 05-2015"
+      }
+    ],
+    "projectsCompleted": null,
+    "clientsServed": null,
+    "_todo": "Populate exact verified integer counts for projectsCompleted and clientsServed when confirmed by GSA Projects leadership; both remain hidden while null.",
+    "showcase": [
+      {
+        "id": "highways-canals",
+        "title": "Highways, Viaducts & Lined Canals",
+        "region": "Krishna District & AP Corridors",
+        "scope": "Bridge substructures, highway paving & lined irrigation canals",
+        "image": "/images/project-highway-bridge.jpg"
+      },
+      {
+        "id": "excavator-fleet",
+        "title": "Owned Hydraulic Excavator Fleet",
+        "region": "Challapalli & Coastal Andhra",
+        "scope": "Bulk excavation, site grading & asphalt/concrete batching support",
+        "image": "/images/project-excavators.jpg"
+      },
+      {
+        "id": "peb-industrial",
+        "title": "Clear-Span PEB Warehousing",
+        "region": "Vijayawada Industrial Belt",
+        "scope": "Structural steel fabrication, truss erection & industrial slabs",
+        "image": "/images/project-peb-warehouse.jpg"
+      },
+      {
+        "id": "commercial-rcc",
+        "title": "Turnkey Commercial & Residential Builds",
+        "region": "Enikepadu, Vijayawada",
+        "scope": "Architectural execution, multi-story RCC & facade delivery",
+        "image": "/images/project-commercial-rcc.jpg"
+      }
+    ]
+  },
+  "sustainability": {
+    "chapterLabel": "06",
+    "title": "Rooted in Engineering Integrity",
+    "commitment": "Like the sapling held at the center of our emblem, durable infrastructure grows from deep groundwork, disciplined stewardship, and accountable engineering.",
+    "highlights": [
+      "ISO 14001:2015 environmental planning across earthwork & drainage corridors",
+      "ISO 45001:2018 occupational safety & preventive heavy-fleet maintenance",
+      "Direct dispatch from Enikepadu (Vijayawada HQ) and Challapalli"
+    ],
+    "testimonials": [
+      {
+        "id": "justdial-verified",
+        "quote": "Rated 5.0 / 5.0 on Justdial across verified local builder listings, backed by 12+ years of civil construction and heavy machinery delivery since May 2015.",
+        "source": "Justdial Verified Listing",
+        "context": "Builders in Krishna District · Est. 05-2015"
+      },
+      {
+        "id": "gbp-posts",
+        "quote": "Serving government, corporate, and private-sector clients across Andhra Pradesh with owned Kobelco excavators, batching support, and turnkey execution.",
+        "source": "GSA Projects Official Profile",
+        "context": "Vijayawada HQ & Challapalli Branch"
+      },
+      {
+        "id": "iso-commitment",
+        "quote": "Operating under triple ISO 9001:2015 (Quality), 14001:2015 (Environment), and 45001:2018 (Safety) management standards on every project package.",
+        "source": "GSA Projects Triple-ISO Charter",
+        "context": "Signed Client Quotes Pending — See MISSING.md"
+      }
+    ]
+  },
+  "contactSection": {
+    "chapterLabel": "07",
+    "title": "Start a Project Conversation",
+    "subtitle": "Send your project scope directly to our Vijayawada headquarters or Challapalli operations desk.",
+    "projectTypes": [
+      "Earthwork & Excavation",
+      "National Highways & Major Bridges",
+      "Industrial PEB & Structural Steel",
+      "Commercial / Residential Turnkey Build",
+      "Heavy Machinery Deployment",
+      "Land & Site Development"
+    ]
+  }
+}

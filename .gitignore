@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Local Catalyst auth/state
+.catalystrc
+*.log
+.DS_Store
+Thumbs.db
