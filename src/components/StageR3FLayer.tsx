@@ -24,13 +24,67 @@ function detectWebGL2(): boolean {
   }
 }
 
+function createServiceCardTexture(code: string, title: string, isSelected: boolean): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 340;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    // Card glass plate background
+    ctx.fillStyle = isSelected ? '#14532D' : 'rgba(243, 246, 238, 0.94)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Subtle inset border
+    ctx.strokeStyle = isSelected ? '#C89B42' : 'rgba(20, 83, 45, 0.35)';
+    ctx.lineWidth = isSelected ? 6 : 3;
+    ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+
+    // Top discipline code label
+    ctx.fillStyle = isSelected ? '#E0B457' : '#785412';
+    ctx.font = 'bold 24px monospace';
+    ctx.fillText(code, 26, 56);
+
+    // Horizontal hairline divider
+    ctx.fillStyle = isSelected ? 'rgba(224, 180, 87, 0.4)' : 'rgba(20, 83, 45, 0.18)';
+    ctx.fillRect(26, 76, canvas.width - 52, 2);
+
+    // Wrapped title text
+    ctx.fillStyle = isSelected ? '#F3F6EE' : '#1D0F1E';
+    ctx.font = '600 25px sans-serif';
+    const words = title.split(' ');
+    let line = '';
+    let y = 122;
+    for (const word of words) {
+      const testLine = line ? `${line} ${word}` : word;
+      if (ctx.measureText(testLine).width > canvas.width - 52 && line) {
+        ctx.fillText(line, 26, y);
+        line = word;
+        y += 34;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, 26, y);
+    }
+
+    // Bottom architectural stamp
+    ctx.fillStyle = isSelected ? 'rgba(243, 246, 238, 0.72)' : 'rgba(85, 59, 82, 0.72)';
+    ctx.font = '500 16px monospace';
+    ctx.fillText('GSA · INSPECT', 26, canvas.height - 32);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
 interface SceneContentProps {
   progressRef: React.MutableRefObject<number>;
   activeChapter: number;
   selectedServiceId: string | null;
   onSelectService: (id: string) => void;
   reducedMotion: boolean;
-  isMobile: boolean;
   particleBudget: number;
   onFpsDrop: () => void;
 }
@@ -41,11 +95,10 @@ const SceneContent: React.FC<SceneContentProps> = ({
   selectedServiceId,
   onSelectService,
   reducedMotion,
-  isMobile,
   particleBudget,
   onFpsDrop,
 }) => {
-  const { pointer, gl } = useThree();
+  const { pointer, gl, viewport } = useThree();
   const rootGroupRef = useRef<THREE.Group>(null);
   const isoGroupRef = useRef<THREE.Group>(null);
   const serviceRingRef = useRef<THREE.Group>(null);
@@ -54,7 +107,10 @@ const SceneContent: React.FC<SceneContentProps> = ({
   const keyLightRef = useRef<THREE.DirectionalLight>(null);
   const ambientLightRef = useRef<THREE.AmbientLight>(null);
 
-  // Drag-to-rotate state for Chapter 3 glass card ring
+  // Viewport-bounded positioning so rings NEVER cross behind left-column copy
+  const rightCenterX = Math.max(2.35, Math.min(3.1, viewport.width * 0.25));
+  const stageScale = Math.max(0.56, Math.min(0.86, viewport.width / 11.4));
+
   const dragState = useRef({
     dragging: false,
     lastX: 0,
@@ -62,7 +118,6 @@ const SceneContent: React.FC<SceneContentProps> = ({
     velocity: 0,
   });
 
-  // FPS Governor rolling check
   const fpsMonitor = useRef({ frames: 0, elapsed: 0, downgraded: false });
 
   useEffect(() => {
@@ -91,50 +146,64 @@ const SceneContent: React.FC<SceneContentProps> = ({
     };
   }, [gl]);
 
-  // Pollen / Firefly Particles Geometry
   const particlePositions = useMemo(() => {
     const arr = new Float32Array(particleBudget * 3);
     for (let i = 0; i < particleBudget; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * 14;
-      arr[i * 3 + 1] = (Math.random() - 0.5) * 8;
-      arr[i * 3 + 2] = (Math.random() - 0.5) * 6;
+      arr[i * 3] = (Math.random() - 0.5) * 12;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * 7.5;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * 5;
     }
     return arr;
   }, [particleBudget]);
 
-  // Physical glass material shared across the 9 service cards
-  const glassMaterial = useMemo(
+  const glassEdgeMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: '#F3F6EE',
-        roughness: 0.12,
-        metalness: 0.05,
-        transmission: isMobile ? 0.35 : 0.72,
-        thickness: 0.45,
+        color: '#E8EFE2',
+        roughness: 0.16,
+        metalness: 0.1,
+        transmission: 0.55,
+        thickness: 0.35,
         clearcoat: 1,
-        clearcoatRoughness: 0.08,
         transparent: true,
-        opacity: 0.86,
+        opacity: 0.85,
       }),
-    [isMobile]
+    []
   );
 
   const brassMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
         color: '#C89B42',
-        emissive: '#9B7222',
-        emissiveIntensity: 0.35,
-        metalness: 0.85,
-        roughness: 0.25,
+        emissive: '#8B651D',
+        emissiveIntensity: 0.32,
+        metalness: 0.86,
+        roughness: 0.24,
       }),
     []
   );
 
-  const serviceCount = gsaData.services.items.length; // 9 services
+  // Labeled textures for the 9 glass cards in Chapter 3
+  const cardTextures = useMemo(() => {
+    return gsaData.services.items.map((svc) => ({
+      id: svc.id,
+      defaultTex: createServiceCardTexture(svc.code, svc.title, false),
+      activeTex: createServiceCardTexture(svc.code, svc.title, true),
+    }));
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cardTextures.forEach((entry) => {
+        entry.defaultTex.dispose();
+        entry.activeTex.dispose();
+      });
+    };
+  }, [cardTextures]);
+
+  const serviceCount = gsaData.services.items.length;
 
   useFrame((state, delta) => {
-    // FPS governor
     const fm = fpsMonitor.current;
     fm.frames += 1;
     fm.elapsed += delta;
@@ -151,21 +220,19 @@ const SceneContent: React.FC<SceneContentProps> = ({
     const p = progressRef.current;
     const t = reducedMotion ? 0 : state.clock.getElapsedTime();
 
-    // Pointer parallax on root group (gentle when reducedMotion is false)
     if (rootGroupRef.current && !reducedMotion) {
       rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
         rootGroupRef.current.rotation.y,
-        pointer.x * 0.12,
+        pointer.x * 0.08,
         0.05
       );
       rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
         rootGroupRef.current.rotation.x,
-        -pointer.y * 0.06,
+        -pointer.y * 0.04,
         0.05
       );
     }
 
-    // Lighting Arc: Dawn (#F3F6EE) -> Golden Hour (#F5BA62) -> Night (#6880B8)
     if (keyLightRef.current && ambientLightRef.current) {
       const dawnColor = new THREE.Color('#F5F2E4');
       const goldenColor = new THREE.Color('#F5B85D');
@@ -180,27 +247,27 @@ const SceneContent: React.FC<SceneContentProps> = ({
       }
     }
 
-    // Chapter 2: 3 Orbiting ISO Rings
+    // Chapter 2: 3 Orbiting ISO Rings cleanly visible only in Ch 2 band
     if (isoGroupRef.current) {
-      const isoVisible = p >= 0.08 && p <= 0.34;
-      const targetScale = isoVisible ? 1 : 0.001;
+      const isoVisible = p >= 0.115 && p <= 0.275;
+      const targetScale = isoVisible ? stageScale : 0.001;
       isoGroupRef.current.scale.setScalar(
-        THREE.MathUtils.lerp(isoGroupRef.current.scale.x, targetScale, 0.1)
+        THREE.MathUtils.lerp(isoGroupRef.current.scale.x, targetScale, 0.14)
       );
-      isoGroupRef.current.rotation.y = t * 0.25 + p * 4.5;
+      isoGroupRef.current.rotation.y = reducedMotion ? 0 : t * 0.22 + p * 3.8;
     }
 
-    // Chapter 3: 9 Glass Cards on Glowing Brass Orbit Line
+    // Chapter 3: 9 Labeled Glass Service Cards on Brass Orbit Ring (exclusively in Ch 3)
     if (serviceRingRef.current) {
-      const ringVisible = p >= 0.24 && p <= 0.48;
-      const targetScale = ringVisible ? (isMobile ? 0.78 : 0.96) : 0.001;
+      const ringVisible = p >= 0.26 && p <= 0.425;
+      const targetScale = ringVisible ? stageScale : 0.001;
       serviceRingRef.current.scale.setScalar(
-        THREE.MathUtils.lerp(serviceRingRef.current.scale.x, targetScale, 0.1)
+        THREE.MathUtils.lerp(serviceRingRef.current.scale.x, targetScale, 0.14)
       );
 
       if (!dragState.current.dragging) {
         dragState.current.rotationOffset += dragState.current.velocity;
-        dragState.current.velocity *= 0.94;
+        dragState.current.velocity *= 0.92;
       }
       const selectedIdx = Math.max(
         0,
@@ -209,61 +276,68 @@ const SceneContent: React.FC<SceneContentProps> = ({
       const targetAngle = -(selectedIdx / serviceCount) * Math.PI * 2;
       serviceRingRef.current.rotation.y = THREE.MathUtils.lerp(
         serviceRingRef.current.rotation.y,
-        targetAngle + dragState.current.rotationOffset + (p - 0.285) * 4.2,
-        0.08
+        targetAngle + dragState.current.rotationOffset,
+        0.1
       );
     }
 
-    // Chapter 4: Brass Build-Line Sweep
+    // Chapter 4: Brass Build-Line Sweep (exclusively in Ch 4)
     if (buildLineRef.current) {
-      const buildVisible = p >= 0.4 && p <= 0.62;
+      const buildVisible = p >= 0.41 && p <= 0.565;
       buildLineRef.current.visible = buildVisible;
       if (buildVisible) {
-        const localP = (p - 0.43) / 0.145;
-        buildLineRef.current.position.y = THREE.MathUtils.lerp(-2.2, 2.2, Math.max(0, Math.min(1, localP)));
-        buildLineRef.current.rotation.z = Math.sin(t * 0.5) * 0.04;
+        const localP = (p - 0.435) / 0.10;
+        buildLineRef.current.scale.setScalar(stageScale);
+        buildLineRef.current.position.y = THREE.MathUtils.lerp(
+          -1.8,
+          1.8,
+          Math.max(0, Math.min(1, localP))
+        );
+        buildLineRef.current.rotation.z = reducedMotion ? 0 : Math.sin(t * 0.5) * 0.03;
       }
     }
 
-    // Floating Pollen / Firefly Particles
-    if (particlesRef.current) {
-      particlesRef.current.rotation.y = t * 0.03 + p * 0.8;
-      particlesRef.current.position.y = Math.sin(t * 0.35) * 0.18;
+    // Floating Golden Particles
+    if (particlesRef.current && !reducedMotion) {
+      particlesRef.current.rotation.y = t * 0.025 + p * 0.6;
+      particlesRef.current.position.y = Math.sin(t * 0.3) * 0.12;
     }
   });
+
+  const ringRadius = 2.65;
 
   return (
     <>
       <ambientLight ref={ambientLightRef} intensity={0.85} />
       <directionalLight ref={keyLightRef} position={[6, 8, 6]} intensity={2.1} />
-      <pointLight position={[-5, -2, 4]} intensity={0.9} color="#22C55E" />
+      <pointLight position={[-4, -2, 4]} intensity={0.75} color="#22C55E" />
 
-      <group ref={rootGroupRef} position={[isMobile ? 0 : 2.1, 0.05, 0]}>
+      <group ref={rootGroupRef} position={[rightCenterX, 0.02, 0]}>
         {/* 3 Orbiting ISO Rings (Chapter 2) */}
         <group ref={isoGroupRef} scale={0.001}>
           <mesh rotation={[0.45, 0.2, 0]} material={brassMaterial}>
-            <torusGeometry args={[2.1, 0.024, 16, 96]} />
+            <torusGeometry args={[1.85, 0.024, 16, 96]} />
           </mesh>
           <mesh rotation={[-0.6, 0.4, 0.3]} material={brassMaterial}>
-            <torusGeometry args={[2.55, 0.02, 16, 96]} />
+            <torusGeometry args={[2.22, 0.02, 16, 96]} />
           </mesh>
-          <mesh rotation={[0.15, -0.7, 0.55]} material={glassMaterial}>
-            <torusGeometry args={[2.95, 0.022, 16, 96]} />
+          <mesh rotation={[0.15, -0.7, 0.55]} material={glassEdgeMaterial}>
+            <torusGeometry args={[2.52, 0.02, 16, 96]} />
           </mesh>
         </group>
 
-        {/* 9 Glass Service Cards on Glowing Brass Orbit Ring (Chapter 3) */}
-        <group ref={serviceRingRef} rotation={[0.16, 0, 0]} scale={0.001}>
+        {/* 9 Labeled Glass Service Cards on Orbit Ring (Chapter 3) */}
+        <group ref={serviceRingRef} rotation={[0.14, 0, 0]} scale={0.001}>
           <mesh rotation={[Math.PI / 2, 0, 0]} material={brassMaterial}>
-            <torusGeometry args={[3.1, 0.026, 18, 120]} />
+            <torusGeometry args={[ringRadius, 0.024, 18, 120]} />
           </mesh>
 
           {gsaData.services.items.map((service, idx) => {
             const angle = (idx / serviceCount) * Math.PI * 2;
-            const radius = 3.1;
-            const x = Math.cos(angle) * radius;
-            const z = Math.sin(angle) * radius;
+            const x = Math.cos(angle) * ringRadius;
+            const z = Math.sin(angle) * ringRadius;
             const isSelected = selectedServiceId === service.id;
+            const texEntry = cardTextures[idx];
 
             return (
               <group
@@ -272,7 +346,6 @@ const SceneContent: React.FC<SceneContentProps> = ({
                 rotation={[0, -angle + Math.PI / 2, 0]}
               >
                 <mesh
-                  material={glassMaterial}
                   scale={isSelected ? 1.18 : 1}
                   onClick={(e) => {
                     e.stopPropagation();
@@ -285,11 +358,15 @@ const SceneContent: React.FC<SceneContentProps> = ({
                     document.body.style.cursor = '';
                   }}
                 >
-                  <boxGeometry args={[0.88, 1.18, 0.06]} />
+                  <boxGeometry args={[0.82, 1.08, 0.05]} />
+                  <meshStandardMaterial
+                    map={isSelected ? texEntry.activeTex : texEntry.defaultTex}
+                    roughness={0.28}
+                    metalness={0.08}
+                  />
                 </mesh>
-                {/* Gold pin node connecting card to orbit ring */}
-                <mesh position={[0, -0.64, 0]} material={brassMaterial}>
-                  <sphereGeometry args={[0.055, 12, 12]} />
+                <mesh position={[0, -0.6, 0]} material={brassMaterial}>
+                  <sphereGeometry args={[0.05, 12, 12]} />
                 </mesh>
               </group>
             );
@@ -299,23 +376,20 @@ const SceneContent: React.FC<SceneContentProps> = ({
         {/* Brass Build-Line Sweep (Chapter 4) */}
         <group ref={buildLineRef} visible={false}>
           <mesh rotation={[Math.PI / 2, 0, 0]} material={brassMaterial}>
-            <torusGeometry args={[2.8, 0.018, 12, 80]} />
+            <torusGeometry args={[2.4, 0.018, 12, 80]} />
           </mesh>
         </group>
 
-        {/* Floating Golden Pollen / Firefly Particles */}
+        {/* Subtle Pollen / Firefly Particles */}
         <points ref={particlesRef}>
           <bufferGeometry>
-            <bufferAttribute
-              attach="attributes-position"
-              args={[particlePositions, 3]}
-            />
+            <bufferAttribute attach="attributes-position" args={[particlePositions, 3]} />
           </bufferGeometry>
           <pointsMaterial
-            size={activeChapter >= 5 ? 0.06 : 0.045}
+            size={activeChapter >= 5 ? 0.05 : 0.04}
             color="#E0B457"
             transparent
-            opacity={0.72}
+            opacity={0.62}
             sizeAttenuation
           />
         </points>
@@ -333,18 +407,18 @@ export const StageR3FLayer: React.FC<StageR3FLayerProps> = ({
   isMobile,
 }) => {
   const [hasWebGL2, setHasWebGL2] = useState(false);
-  const [dpr, setDpr] = useState<[number, number]>(isMobile ? [1, 1.15] : [1, 1.5]);
-  const [particleBudget, setParticleBudget] = useState(isMobile ? 55 : 140);
+  const [dpr, setDpr] = useState<[number, number]>([1, 1.5]);
+  const [particleBudget, setParticleBudget] = useState(110);
 
   useEffect(() => {
     setHasWebGL2(detectWebGL2());
   }, []);
 
-  if (!hasWebGL2) {
+  // Skip 3D rings on <768px mobile so editorial cards & headlines stay completely unobstructed
+  if (!hasWebGL2 || isMobile) {
     return null;
   }
 
-  // Only allow pointer capture on canvas during Chapter 3 (interactive 9-card glass ring)
   const interactiveCanvas = activeChapter === 3;
 
   return (
@@ -354,7 +428,7 @@ export const StageR3FLayer: React.FC<StageR3FLayerProps> = ({
     >
       <Canvas
         dpr={dpr}
-        camera={{ position: [0, 0.5, 9.2], fov: 38 }}
+        camera={{ position: [0, 0.45, 9.2], fov: 38 }}
         gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
       >
         <SceneContent
@@ -363,11 +437,10 @@ export const StageR3FLayer: React.FC<StageR3FLayerProps> = ({
           selectedServiceId={selectedServiceId}
           onSelectService={onSelectService}
           reducedMotion={reducedMotion}
-          isMobile={isMobile}
           particleBudget={particleBudget}
           onFpsDrop={() => {
-            setDpr([1, 1]);
-            setParticleBudget(40);
+            setDpr([1, 1.1]);
+            setParticleBudget(45);
           }}
         />
       </Canvas>

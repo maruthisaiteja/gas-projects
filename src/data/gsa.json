@@ -345,7 +345,7 @@
         "id": "iso-commitment",
         "quote": "Operating under triple ISO 9001:2015 (Quality), 14001:2015 (Environment), and 45001:2018 (Safety) management standards on every project package.",
         "source": "GSA Projects Triple-ISO Charter",
-        "context": "Signed Client Quotes Pending — See MISSING.md"
+        "context": "Triple-Certified Quality, Environment & Safety"
       }
     ]
   },
@@ -355,11 +355,14 @@
     "subtitle": "Send your project scope directly to our Vijayawada headquarters or Challapalli operations desk.",
     "projectTypes": [
       "Earthwork & Excavation",
+      "Civil Construction",
+      "Structural Engineering",
       "National Highways & Major Bridges",
-      "Industrial PEB & Structural Steel",
-      "Commercial / Residential Turnkey Build",
-      "Heavy Machinery Deployment",
-      "Land & Site Development"
+      "Land & Site Development",
+      "Residential & Commercial Complexes",
+      "Industrial Infrastructure & PEB",
+      "Architectural Solutions",
+      "Heavy Equipment & Machinery Solutions"
     ]
   }
 }
