@@ -1,40 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream-mint: #f3f6ee;
-  --bg-cream-soft: #eaf0e4;
-  --brand-forest: #14532d;
-  --brand-forest-bright: #15803d;
-  --ink-plum: #2d162c;
-  --ink-plum-muted: #553b52;
-  --ink-night: #f3f6ee;
-  --accent-gold: #c89b42;
-  --glass-bg: rgba(243, 246, 238, 0.58);
-  --glass-bg-dark: rgba(20, 18, 28, 0.64);
-  --glass-border: rgba(255, 255, 255, 0.4);
+  --bg-porcelain: #f6faf5;
+  --bg-mist: #e7f2ea;
+  --brand-emerald: #0f6a31;
+  --brand-emerald-deep: #0a4d23;
+  --brand-emerald-bright: #168743;
+  --ink-canopy: #0b2315;
+  --ink-canopy-muted: #2b4736;
+  --ink-earth: #6d5020;
+  --accent-bronze: #b5893e;
+  --surface-light: rgba(246, 250, 245, 0.9);
+  --surface-dark: rgba(8, 22, 14, 0.9);
+  --hairline-light: rgba(15, 106, 49, 0.14);
+  --hairline-dark: rgba(255, 255, 255, 0.14);
 }
 
 @layer base {
   html {
-    background-color: var(--bg-cream-mint);
-    color: var(--ink-plum);
+    background-color: var(--bg-porcelain);
+    color: var(--ink-canopy);
     font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    accent-color: var(--brand-forest);
-    scrollbar-color: var(--accent-gold) var(--bg-cream-mint);
+    accent-color: var(--brand-emerald);
+    scrollbar-color: rgba(15, 106, 49, 0.45) var(--bg-porcelain);
     scrollbar-width: thin;
   }
 
   body {
     margin: 0;
-    background-color: var(--bg-cream-mint);
-    color: var(--ink-plum);
+    background-color: var(--bg-porcelain);
+    color: var(--ink-canopy);
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--brand-forest);
+    background-color: var(--brand-emerald);
     color: #ffffff;
   }
 
@@ -43,11 +45,11 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--bg-cream-mint);
+    background: var(--bg-porcelain);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(200, 155, 66, 0.7);
+    background: rgba(15, 106, 49, 0.42);
     border-radius: 999px;
   }
 
@@ -68,7 +70,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--accent-gold);
+    outline: 2px solid var(--brand-emerald);
     outline-offset: 2px;
   }
 }
@@ -86,22 +88,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Unsloppified quiet botanical surfaces — surface depth + hairline, zero glow noise */
 .glass-panel {
-  background: rgba(243, 246, 238, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(20, 83, 45, 0.14);
+  background: var(--surface-light);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--hairline-light);
 }
 
 .glass-panel-dark {
-  background: rgba(11, 15, 22, 0.86);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--surface-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--hairline-dark);
 }
 
 .dark-scrollbar {
-  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  scrollbar-color: rgba(134, 239, 172, 0.28) transparent;
   scrollbar-width: thin;
 }
 
@@ -118,6 +121,7 @@
   border-radius: 999px;
 }
 
+/* OriginKit motion easing + CSS accordion */
 .originkit-ease {
   transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -125,7 +129,9 @@
 .originkit-accordion-grid {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease;
+  transition:
+    grid-template-rows 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 220ms ease;
   opacity: 0;
 }
 
@@ -153,6 +159,60 @@
   transform: scale(0.96);
 }
 
+/* Vengeance UI CAD Corner Button — crisp 4-corner drafting brackets */
+.cad-corner-wrap {
+  position: relative;
+  display: inline-flex;
+  padding: 5px;
+  border-radius: 999px;
+  transition: background-color 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cad-corner-wrap:has(.cad-corner-btn:hover),
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) {
+  background-color: rgba(15, 106, 49, 0.06);
+}
+
+.cad-tick {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: #0f6a31;
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.35;
+  transition:
+    opacity 0.22s ease,
+    transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+
+.cad-tick-tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; border-top-left-radius: 4px; }
+.cad-tick-tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; border-top-right-radius: 4px; transition-delay: 40ms; }
+.cad-tick-br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; border-bottom-right-radius: 4px; transition-delay: 80ms; }
+.cad-tick-bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 4px; transition-delay: 120ms; }
+
+.cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-tl,
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-tl {
+  opacity: 1;
+  transform: translate(-2px, -2px);
+}
+.cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-tr,
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-tr {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-br,
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-br {
+  opacity: 1;
+  transform: translate(2px, 2px);
+}
+.cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-bl,
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-bl {
+  opacity: 1;
+  transform: translate(-2px, 2px);
+}
+
 /* Lenis smooth scroll */
 html.lenis,
 html.lenis body {
@@ -169,7 +229,9 @@ html.lenis body {
 
 @media (prefers-reduced-motion: reduce) {
   .press-tactile,
-  .originkit-accordion-grid {
+  .originkit-accordion-grid,
+  .cad-corner-wrap,
+  .cad-tick {
     transition-duration: 0.01ms !important;
   }
   .press-tactile:active {

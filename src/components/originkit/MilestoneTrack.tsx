@@ -25,14 +25,14 @@ export const MilestoneTrack: React.FC<MilestoneTrackProps> = ({ total, activeInd
           y1="0"
           x2="4"
           y2="400"
-          stroke="rgba(20, 83, 45, 0.24)"
+          stroke="rgba(15, 106, 49, 0.22)"
           strokeWidth="2"
           strokeDasharray="3 6"
           strokeLinecap="round"
         />
       </svg>
       <div
-        className="originkit-ease absolute inset-x-0 top-0 mx-auto h-full w-[2.5px] origin-top rounded-full bg-[#C89B42] transition-transform duration-300"
+        className="originkit-ease absolute inset-x-0 top-0 mx-auto h-full w-[2.5px] origin-top rounded-full bg-[#0F6A31] transition-transform duration-300"
         style={{ transform: `scaleY(${ratio})` }}
       />
     </div>

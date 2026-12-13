@@ -134,21 +134,21 @@ export const StageVideoLayer: React.FC<StageVideoLayerProps> = ({
 
       const activeIdx = getSegmentIndex(p);
 
-      // Continuous directional left-side readability scrim (smooth dawn -> golden hour -> night)
+      // Continuous directional left-side readability scrim aligned with logo porcelain & canopy green
       if (tintRef.current) {
         if (p < 0.68) {
           const warmT = Math.max(0, (p - 0.42) / 0.26);
-          const leftAlpha = lerpNum(0.58, 0.64, warmT);
-          const midR = Math.round(lerpNum(243, 240, warmT));
-          const midG = Math.round(lerpNum(246, 232, warmT));
-          const midB = Math.round(lerpNum(238, 212, warmT));
-          const midAlpha = lerpNum(0.28, 0.34, warmT);
-          tintRef.current.style.background = `linear-gradient(90deg, rgba(243,246,238,${leftAlpha.toFixed(3)}) 0%, rgba(${midR},${midG},${midB},${midAlpha.toFixed(3)}) 46%, transparent 68%)`;
+          const leftAlpha = lerpNum(0.6, 0.66, warmT);
+          const midR = Math.round(lerpNum(246, 235, warmT));
+          const midG = Math.round(lerpNum(250, 244, warmT));
+          const midB = Math.round(lerpNum(245, 234, warmT));
+          const midAlpha = lerpNum(0.3, 0.36, warmT);
+          tintRef.current.style.background = `linear-gradient(90deg, rgba(246,250,245,${leftAlpha.toFixed(3)}) 0%, rgba(${midR},${midG},${midB},${midAlpha.toFixed(3)}) 46%, transparent 68%)`;
         } else {
           const nightT = Math.max(0, Math.min(1, (p - 0.68) / 0.045));
-          const darkAlpha = lerpNum(0.52, 0.82, nightT);
-          const midAlpha = lerpNum(0.28, 0.52, nightT);
-          tintRef.current.style.background = `linear-gradient(90deg, rgba(10,14,22,${darkAlpha.toFixed(3)}) 0%, rgba(11,16,24,${midAlpha.toFixed(3)}) 52%, rgba(10,14,22,0.18) 82%)`;
+          const darkAlpha = lerpNum(0.56, 0.84, nightT);
+          const midAlpha = lerpNum(0.3, 0.54, nightT);
+          tintRef.current.style.background = `linear-gradient(90deg, rgba(8,22,14,${darkAlpha.toFixed(3)}) 0%, rgba(9,24,15,${midAlpha.toFixed(3)}) 52%, rgba(8,22,14,0.22) 82%)`;
         }
       }
 

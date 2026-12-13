@@ -25,12 +25,15 @@ import {
 import gsaData from '@/data/gsa.json';
 import { StageVideoLayer } from './StageVideoLayer';
 import { StageR3FLayer } from './StageR3FLayer';
-import { CustomCursor, MagneticButton, ScrollChrome, StickyNav } from './ScrollChrome';
+import { CustomCursor, ScrollChrome, StickyNav } from './ScrollChrome';
 import { ServiceDetailSheet, type ServiceItem } from './ServiceDetailSheet';
 import { ContactChapter } from './ContactChapter';
 import { BouncingDotTabs } from './originkit/BouncingDotTabs';
 import { RollingCounter } from './originkit/RollingCounter';
 import { MilestoneTrack } from './originkit/MilestoneTrack';
+import { CornerButton } from './vengence/CornerButton';
+import { HighlightList } from './vengence/HighlightList';
+import { ClipPathShowcase } from './skiper/ClipPathShowcase';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -111,7 +114,6 @@ export const GsaExperience: React.FC = () => {
     };
   }, []);
 
-  // Lock background Lenis scroll while modal sheet is open
   useEffect(() => {
     if (selectedService) {
       lenisRef.current?.stop();
@@ -126,7 +128,7 @@ export const GsaExperience: React.FC = () => {
     }
   }, []);
 
-  // Master Lenis + GSAP 900vh Pinned Stage on Desktop (>= 768px)
+  // Synchronized Desktop 900vh Scroll Engine
   useEffect(() => {
     if (!mounted || isMobile) return;
     const track = trackRef.current;
@@ -154,7 +156,6 @@ export const GsaExperience: React.FC = () => {
       progressRef.current = p;
       syncProgressBar(p);
 
-      // Switch chapter cleanly at exact midpoints between HOLD bands
       let currentCh = 1;
       for (let i = 0; i < CHAPTER_MIDPOINTS.length; i++) {
         if (p >= CHAPTER_MIDPOINTS[i]) {
@@ -162,7 +163,7 @@ export const GsaExperience: React.FC = () => {
         }
       }
 
-      const fadeSpan = 0.015; // 2 * 0.015 = 0.030 < 0.035 minimum gap -> ZERO overlap
+      const fadeSpan = 0.015;
 
       CHAPTER_TIMINGS.forEach((ch, idx) => {
         const el = chapterPanelRefs.current[idx];
@@ -213,7 +214,6 @@ export const GsaExperience: React.FC = () => {
 
       if (isProgrammaticJumpRef.current) return;
 
-      // Update active step ONLY when scrolling crosses into a new bucket (preserves manual clicks!)
       const updateBucket = (chNum: number, count: number, setter: (idx: number) => void) => {
         const ch = CHAPTER_TIMINGS[chNum - 1];
         const local = Math.max(0, Math.min(0.999, (p - ch.holdStart) / (ch.holdEnd - ch.holdStart)));
@@ -240,7 +240,6 @@ export const GsaExperience: React.FC = () => {
       },
     });
 
-    // Ensure restored scroll positions hydrate on the right chapter immediately
     syncTimelinePanels(st.progress);
 
     return () => {
@@ -253,7 +252,7 @@ export const GsaExperience: React.FC = () => {
     };
   }, [mounted, isMobile, reducedMotion, syncProgressBar]);
 
-  // Mobile (<768px) lightweight scroll listener
+  // Mobile (<768px) Scroll Listener
   useEffect(() => {
     if (!mounted || !isMobile) return;
     const onScroll = () => {
@@ -394,10 +393,10 @@ export const GsaExperience: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#F3F6EE] text-[#2D162C]">
+      <div className="relative min-h-screen bg-[#F6FAF5] text-[#0B2315]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#14532D] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#0F6A31] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>
@@ -414,14 +413,14 @@ export const GsaExperience: React.FC = () => {
           progressBarRef={progressBarRef}
         />
 
-        {/* STAGE VIDEO LAYER (Scroll-scrubbed c1-c5 + continuous directional readability scrim) */}
+        {/* Stage Video Layer */}
         <StageVideoLayer
           progressRef={progressRef}
           reducedMotion={reducedMotion}
           isMobile={isMobile}
         />
 
-        {/* STAGE R3F LAYER (Desktop WebGL2 layer strictly bounded right-of-center) */}
+        {/* Stage R3F Layer */}
         <StageR3FLayer
           progressRef={progressRef}
           activeChapter={activeChapter}
@@ -431,13 +430,12 @@ export const GsaExperience: React.FC = () => {
           isMobile={isMobile}
         />
 
-        {/* pointer-events-none on main + sticky lets right-stage clicks hit interactive 3D ring in Ch 03 */}
         <main id="main-content" className="pointer-events-none relative z-20">
           {!isMobile ? (
-            /* DESKTOP PINNED 900VH MASTER TIMELINE */
+            /* DESKTOP PINNED 900VH ARCHITECTURAL TIMELINE */
             <div ref={trackRef} className="pointer-events-none relative h-[900vh] w-full">
               <div className="pointer-events-none sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-6 pt-20 lg:px-12">
-                {/* CHAPTER 01: HERO */}
+                {/* CHAPTER 01: HERO — Calm Porcelain Editorial Split + Vengeance CAD CTA */}
                 <div
                   ref={(el) => {
                     chapterPanelRefs.current[0] = el;
@@ -447,71 +445,59 @@ export const GsaExperience: React.FC = () => {
                   style={{ opacity: 1 }}
                 >
                   <div className="pointer-events-auto max-w-xl">
-                    <span className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#14532D]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C89B42]" />
-                      CHAPTER 01 · {gsaData.hero.eyebrow}
-                    </span>
-
-                    <h1 className="mt-3.5 text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D0F1E] sm:text-5xl lg:text-[3.65rem]">
+                    <h1 className="text-4xl font-medium leading-[1.06] tracking-[-0.025em] text-[#0B2315] sm:text-5xl lg:text-[3.65rem]">
                       Engineering Excellence.
-                      <span className="block italic font-medium text-[#14532D]">
+                      <span className="block font-semibold text-[#0F6A31]">
                         Structuring the Future.
                       </span>
                     </h1>
 
-                    <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[#2D162C]">
-                      <strong className="font-semibold text-[#1D0F1E]">Civil construction</strong>,
-                      national highways &amp; bridges, pre-engineered steel infrastructure, and{' '}
-                      <strong className="font-semibold text-[#1D0F1E]">
-                        owned heavy machinery fleets
-                      </strong>{' '}
-                      across Andhra Pradesh.
+                    <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-[#2B4736]">
+                      Civil construction, national highways &amp; bridges, pre-engineered steel
+                      infrastructure, and owned heavy machinery fleets across Andhra Pradesh.
                     </p>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-3.5">
-                      <MagneticButton
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                      <CornerButton
                         type="button"
                         reducedMotion={reducedMotion}
                         onClick={() => handleJumpChapter(6)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#14532D] px-6 py-2.5 text-sm font-semibold text-[#F3F6EE] shadow-md transition-colors hover:bg-[#15803D]"
                       >
                         <span>{gsaData.hero.ctaLabel}</span>
                         <ArrowUpRight className="h-4 w-4 stroke-[2]" />
-                      </MagneticButton>
+                      </CornerButton>
+
                       <button
                         type="button"
                         onClick={() => handleJumpChapter(2)}
-                        className="press-tactile glass-panel min-h-[44px] rounded-full px-5 text-sm font-semibold text-[#1D0F1E] hover:bg-white/90"
+                        className="press-tactile min-h-[44px] rounded-full border border-[#0F6A31]/22 bg-[#F6FAF5]/90 px-5 text-sm font-medium text-[#0B2315] hover:border-[#0F6A31]"
                       >
                         Explore 9 Disciplines
                       </button>
                     </div>
 
-                    {/* Non-button ISO Trust Spec Strip */}
-                    <ul className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#1D0F1E]/15 pt-4 text-xs font-medium text-[#1D0F1E]">
+                    {/* Clean ISO Verification Line (quiet editorial text, zero pill spam) */}
+                    <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#0F6A31]/14 pt-4 text-xs text-[#2B4736]">
                       {gsaData.hero.isoBadges.map((badge, idx) => {
                         const Icon = ISO_ICONS[idx] || ShieldCheck;
                         return (
                           <li key={badge} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                            <Icon className="h-3.5 w-3.5 shrink-0 text-[#14532D] stroke-[1.75]" />
+                            <Icon className="h-3.5 w-3.5 shrink-0 text-[#0F6A31] stroke-[1.75]" />
                             <span className="font-mono-label text-xs">{badge}</span>
                           </li>
                         );
                       })}
                     </ul>
 
-                    {/* Direct Dispatch Presence Strip */}
-                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#331F32]">
-                      <span className="inline-flex min-h-[40px] items-center gap-1.5 font-semibold text-[#1D0F1E]">
-                        <MapPin className="h-3.5 w-3.5 text-[#14532D] stroke-[1.75]" />
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#2B4736]">
+                      <span className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[#0B2315]">
+                        <MapPin className="h-3.5 w-3.5 text-[#0F6A31] stroke-[1.75]" />
                         Vijayawada HQ &amp; Challapalli
                       </span>
-                      <span className="font-mono-label text-xs font-medium">
-                        Est. 2015 · 12+ Years
-                      </span>
+                      <span className="font-mono-label text-xs">Est. 2015 · 12+ Years</span>
                       <a
                         href={`tel:${gsaData.company.contact.phones[0].tel}`}
-                        className="font-mono-label inline-flex min-h-[40px] items-center text-xs font-semibold text-[#14532D] hover:underline"
+                        className="font-mono-label inline-flex min-h-[40px] items-center text-xs font-semibold text-[#0F6A31] hover:underline"
                       >
                         +91 89784 67555
                       </a>
@@ -519,7 +505,7 @@ export const GsaExperience: React.FC = () => {
                   </div>
                 </div>
 
-                {/* CHAPTER 02: CERTIFIED TRUST — OriginKit Accordion OS Stack */}
+                {/* CHAPTER 02: CERTIFIED TRUST — Vengeance HighlightList + OriginKit Accordion */}
                 <div
                   ref={(el) => {
                     chapterPanelRefs.current[1] = el;
@@ -528,31 +514,28 @@ export const GsaExperience: React.FC = () => {
                   className="pointer-events-none invisible absolute inset-x-0 mx-auto max-w-7xl px-6 opacity-0 outline-none lg:px-12"
                 >
                   <div className="pointer-events-auto max-w-xl">
-                    <span className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#14532D]">
-                      <span className="h-2 w-2 rounded-full bg-[#C89B42]" />
-                      CHAPTER {gsaData.certifiedTrust.chapterLabel} · TRIPLE-ISO GOVERNANCE
-                    </span>
-                    <h2 className="mt-2.5 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D0F1E] lg:text-[2.75rem]">
+                    <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#0B2315] lg:text-[2.75rem]">
                       Triple-Certified{' '}
-                      <span className="italic font-medium text-[#14532D]">Discipline</span> Across
+                      <span className="font-semibold text-[#0F6A31]">Discipline</span> Across
                       Every Site
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#2D162C]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#2B4736]">
                       {gsaData.certifiedTrust.subtitle}
                     </p>
 
-                    <div className="mt-5 space-y-2.5">
+                    <HighlightList className="mt-5 space-y-2.5">
                       {gsaData.certifiedTrust.rings.map((ring, idx) => {
                         const Icon = ISO_ICONS[idx] || ShieldCheck;
                         const isActive = activeIsoIdx === idx;
                         return (
                           <div
                             key={ring.code}
+                            data-highlight-item
                             data-open={isActive}
-                            className={`rounded-2xl border transition-colors duration-200 originkit-ease ${
+                            className={`originkit-ease relative z-10 rounded-2xl border transition-colors duration-200 ${
                               isActive
-                                ? 'border-[#C89B42] bg-[#F3F6EE]/92'
-                                : 'border-[#14532D]/15 bg-[#F3F6EE]/72 backdrop-blur-md hover:bg-[#F3F6EE]/88'
+                                ? 'border-[#0F6A31]/45 bg-[#F6FAF5]/95'
+                                : 'border-[#0F6A31]/14 bg-[#F6FAF5]/75 backdrop-blur-md'
                             }`}
                           >
                             <button
@@ -564,26 +547,26 @@ export const GsaExperience: React.FC = () => {
                               <div className="flex items-center gap-3">
                                 <Icon
                                   className={`h-4 w-4 shrink-0 stroke-[1.75] ${
-                                    isActive ? 'text-[#14532D]' : 'text-[#553B52]'
+                                    isActive ? 'text-[#0F6A31]' : 'text-[#2B4736]'
                                   }`}
                                 />
                                 <div>
-                                  <span className="font-mono-label text-xs font-semibold text-[#14532D]">
+                                  <span className="font-mono-label text-xs font-medium text-[#0F6A31]">
                                     {ring.code} · {ring.pillar}
                                   </span>
-                                  <div className="text-base font-semibold text-[#1D0F1E]">
+                                  <div className="text-base font-medium text-[#0B2315]">
                                     {ring.headline}
                                   </div>
                                 </div>
                               </div>
-                              <span className="font-serif-display text-2xl font-semibold tabular-nums text-[#14532D]">
+                              <span className="font-serif-display text-2xl font-medium tabular-nums text-[#0F6A31]">
                                 {ring.metricValue}
                               </span>
                             </button>
 
                             <div className="originkit-accordion-grid" data-open={isActive}>
                               <div className="originkit-accordion-inner">
-                                <p className="border-t border-[#1D0F1E]/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#331F32]">
+                                <p className="border-t border-[#0F6A31]/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#2B4736]">
                                   {ring.description}
                                 </p>
                               </div>
@@ -591,11 +574,11 @@ export const GsaExperience: React.FC = () => {
                           </div>
                         );
                       })}
-                    </div>
+                    </HighlightList>
                   </div>
                 </div>
 
-                {/* CHAPTER 03: SERVICES — Unified Card Deck Synced to Draggable 3D Ring */}
+                {/* CHAPTER 03: SERVICES — Porcelain Deck Synced with Draggable 3D Ring */}
                 <div
                   ref={(el) => {
                     chapterPanelRefs.current[2] = el;
@@ -604,17 +587,13 @@ export const GsaExperience: React.FC = () => {
                   className="pointer-events-none invisible absolute inset-x-0 mx-auto max-w-7xl px-6 opacity-0 outline-none lg:px-12"
                 >
                   <div className="pointer-events-auto max-w-xl">
-                    <span className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#14532D]">
-                      <span className="h-2 w-2 rounded-full bg-[#C89B42]" />
-                      CHAPTER {gsaData.services.chapterLabel} · ENGINEERING CAPABILITIES
-                    </span>
-                    <h2 className="mt-2.5 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D0F1E] lg:text-[2.75rem]">
+                    <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#0B2315] lg:text-[2.75rem]">
                       Nine Integrated{' '}
-                      <span className="italic font-medium text-[#14532D]">Engineering</span>{' '}
+                      <span className="font-semibold text-[#0F6A31]">Engineering</span>{' '}
                       Disciplines
                     </h2>
-                    <p className="mt-2 text-sm text-[#331F32]">
-                      Drag or click any labeled card on the 3D orbit ring, or step through below.
+                    <p className="mt-2.5 text-sm text-[#2B4736]">
+                      Drag or click any card on the right orbit ring, or step through each discipline.
                     </p>
 
                     <div className="mt-4">
@@ -624,31 +603,34 @@ export const GsaExperience: React.FC = () => {
                           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
-                          transition={{ duration: reducedMotion ? 0.01 : 0.22, ease: [0.32, 0.72, 0, 1] }}
-                          className="rounded-2xl border border-[#C89B42]/75 bg-[#F3F6EE]/92 p-5 backdrop-blur-md"
+                          transition={{
+                            duration: reducedMotion ? 0.01 : 0.22,
+                            ease: [0.32, 0.72, 0, 1],
+                          }}
+                          className="rounded-2xl border border-[#0F6A31]/25 bg-[#F6FAF5]/94 p-5 backdrop-blur-md"
                         >
-                          <div className="flex items-start justify-between gap-3 border-b border-[#1D0F1E]/10 pb-3">
+                          <div className="flex items-start justify-between gap-3 border-b border-[#0F6A31]/10 pb-3">
                             <div className="flex min-w-0 items-center gap-3">
                               {(() => {
                                 const ActiveIcon = SERVICE_ICONS[activeServiceIdx] || Wrench;
                                 return (
-                                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#14532D] text-[#F3F6EE]">
+                                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F6A31] text-[#F6FAF5]">
                                     <ActiveIcon className="h-4 w-4 stroke-[1.75]" />
                                   </span>
                                 );
                               })()}
                               <div className="min-w-0">
-                                <span className="font-mono-label block truncate text-xs font-semibold text-[#785412]">
+                                <span className="font-mono-label block truncate text-xs font-medium text-[#0F6A31]">
                                   {activeService.code} · {activeService.machinery}
                                 </span>
-                                <h3 className="text-xl font-semibold text-[#1D0F1E]">
+                                <h3 className="text-xl font-medium text-[#0B2315]">
                                   {activeService.title}
                                 </h3>
                               </div>
                             </div>
 
                             <div className="flex shrink-0 items-center gap-1.5">
-                              <span className="font-mono-label mr-1 text-xs font-semibold tabular-nums text-[#785412]">
+                              <span className="font-mono-label mr-1 text-xs font-medium tabular-nums text-[#2B4736]">
                                 0{activeServiceIdx + 1} / 09
                               </span>
                               <button
@@ -661,7 +643,7 @@ export const GsaExperience: React.FC = () => {
                                       gsaData.services.items.length
                                   )
                                 }
-                                className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#14532D]/20 bg-white text-[#1D0F1E] hover:border-[#14532D]"
+                                className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#0F6A31]/20 bg-white text-[#0B2315] hover:border-[#0F6A31]"
                               >
                                 <ArrowLeft className="h-4 w-4 stroke-[1.75]" />
                               </button>
@@ -669,18 +651,16 @@ export const GsaExperience: React.FC = () => {
                                 type="button"
                                 aria-label="Next discipline"
                                 onClick={() =>
-                                  setActiveServiceIdx(
-                                    (i) => (i + 1) % gsaData.services.items.length
-                                  )
+                                  setActiveServiceIdx((i) => (i + 1) % gsaData.services.items.length)
                                 }
-                                className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#14532D]/20 bg-white text-[#1D0F1E] hover:border-[#14532D]"
+                                className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#0F6A31]/20 bg-white text-[#0B2315] hover:border-[#0F6A31]"
                               >
                                 <ArrowRight className="h-4 w-4 stroke-[1.75]" />
                               </button>
                             </div>
                           </div>
 
-                          <p className="mt-3 text-sm leading-relaxed text-[#2D162C]">
+                          <p className="mt-3 text-sm leading-relaxed text-[#2B4736]">
                             {activeService.shortDesc}
                           </p>
 
@@ -688,26 +668,26 @@ export const GsaExperience: React.FC = () => {
                             {activeService.deliverables.slice(0, 2).map((del) => (
                               <li
                                 key={del}
-                                className="flex items-center gap-2 text-xs font-medium text-[#1D0F1E]"
+                                className="flex items-center gap-2 text-xs font-medium text-[#0B2315]"
                               >
-                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C89B42]" />
+                                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F6A31]" />
                                 <span>{del}</span>
                               </li>
                             ))}
                           </ul>
 
-                          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#1D0F1E]/10 pt-3.5">
+                          <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#0F6A31]/10 pt-3.5">
                             <button
                               type="button"
                               onClick={() => setSelectedService(activeService)}
-                              className="press-tactile inline-flex min-h-[44px] items-center rounded-full bg-[#14532D] px-5 text-xs font-semibold text-[#F3F6EE] hover:bg-[#15803D]"
+                              className="press-tactile inline-flex min-h-[44px] items-center rounded-full bg-[#0F6A31] px-5 text-xs font-medium text-[#F6FAF5] hover:bg-[#0A4D23]"
                             >
                               Open Full Scope
                             </button>
                             <button
                               type="button"
                               onClick={() => handleEnquireFromService(activeService.title)}
-                              className="press-tactile inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#14532D]/25 bg-white px-4 text-xs font-semibold text-[#14532D] hover:border-[#14532D]"
+                              className="press-tactile inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#0F6A31]/25 bg-white px-4 text-xs font-medium text-[#0F6A31] hover:border-[#0F6A31]"
                             >
                               <span>Request Quote</span>
                               <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" />
@@ -717,7 +697,6 @@ export const GsaExperience: React.FC = () => {
                       </AnimatePresence>
                     </div>
 
-                    {/* Accessible >= 40px Orbit Index Strip */}
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">
                       {gsaData.services.items.map((svc, idx) => {
                         const active = idx === activeServiceIdx;
@@ -728,10 +707,10 @@ export const GsaExperience: React.FC = () => {
                             aria-pressed={active}
                             aria-label={`${svc.code}: ${svc.title}`}
                             onClick={() => setActiveServiceIdx(idx)}
-                            className={`press-tactile font-mono-label flex min-h-[40px] min-w-[46px] items-center justify-center rounded-full px-3 text-xs font-semibold transition-colors originkit-ease ${
+                            className={`press-tactile originkit-ease font-mono-label flex min-h-[40px] min-w-[46px] items-center justify-center rounded-full px-3 text-xs font-medium transition-colors ${
                               active
-                                ? 'bg-[#14532D] text-[#F3F6EE]'
-                                : 'border border-[#14532D]/18 bg-[#F3F6EE]/80 text-[#1D0F1E] hover:border-[#C89B42]'
+                                ? 'bg-[#0F6A31] text-[#F6FAF5]'
+                                : 'border border-[#0F6A31]/16 bg-[#F6FAF5]/85 text-[#0B2315] hover:border-[#0F6A31]'
                             }`}
                           >
                             {svc.code}
@@ -742,7 +721,7 @@ export const GsaExperience: React.FC = () => {
                   </div>
                 </div>
 
-                {/* CHAPTER 04: HOW WE BUILD — OriginKit MilestoneTrack Stepper */}
+                {/* CHAPTER 04: HOW WE BUILD — OriginKit MilestoneTrack + HighlightList */}
                 <div
                   ref={(el) => {
                     chapterPanelRefs.current[3] = el;
@@ -751,14 +730,13 @@ export const GsaExperience: React.FC = () => {
                   className="pointer-events-none invisible absolute inset-x-0 mx-auto max-w-7xl px-6 opacity-0 outline-none lg:px-12"
                 >
                   <div className="pointer-events-auto max-w-xl">
-                    <span className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#14532D]">
-                      <span className="h-2 w-2 rounded-full bg-[#C89B42]" />
-                      CHAPTER {gsaData.howWeBuild.chapterLabel} · EXECUTION PROCESS
-                    </span>
-                    <h2 className="mt-2.5 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D0F1E] lg:text-[2.75rem]">
-                      <span className="italic font-medium text-[#14532D]">From Blueprint</span>{' '}
+                    <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#0B2315] lg:text-[2.75rem]">
+                      <span className="font-semibold text-[#0F6A31]">From Blueprint</span>{' '}
                       Datum to Handover
                     </h2>
+                    <p className="mt-2.5 text-sm text-[#2B4736]">
+                      {gsaData.howWeBuild.subtitle}
+                    </p>
 
                     <div className="relative mt-5 pl-7">
                       <MilestoneTrack
@@ -766,56 +744,59 @@ export const GsaExperience: React.FC = () => {
                         activeIndex={activeBuildIdx}
                       />
 
-                      <ol className="space-y-2">
-                        {gsaData.howWeBuild.steps.map((step, idx) => {
-                          const Icon = BUILD_ICONS[idx] || Compass;
-                          const isActive = activeBuildIdx === idx;
-                          return (
-                            <li key={step.tag} className="relative">
-                              <span
-                                className={`absolute -left-[22px] top-4 h-3 w-3 rounded-full border-2 border-[#F3F6EE] transition-colors ${
-                                  isActive ? 'bg-[#C89B42]' : 'bg-[#14532D]/55'
-                                }`}
-                              />
-                              <button
-                                type="button"
-                                aria-expanded={isActive}
-                                onClick={() => setActiveBuildIdx(idx)}
-                                className={`min-h-[44px] w-full rounded-2xl border px-4 py-2.5 text-left transition-colors originkit-ease ${
-                                  isActive
-                                    ? 'border-[#C89B42] bg-[#F3F6EE]/92'
-                                    : 'border-[#14532D]/12 bg-[#F3F6EE]/72 backdrop-blur-sm hover:bg-[#F3F6EE]/88'
-                                }`}
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="font-mono-label inline-flex items-center gap-1.5 text-xs font-semibold text-[#14532D]">
-                                    <Icon className="h-3.5 w-3.5 stroke-[1.75]" />
-                                    {step.tag}
-                                  </span>
-                                  <span className="font-mono-label text-xs font-bold tabular-nums text-[#785412]">
-                                    0{idx + 1}
-                                  </span>
-                                </div>
-                                <div className="mt-0.5 text-base font-semibold text-[#1D0F1E]">
-                                  {step.title}
-                                </div>
-                                <div className="originkit-accordion-grid" data-open={isActive}>
-                                  <div className="originkit-accordion-inner">
-                                    <p className="pt-1.5 text-xs leading-relaxed text-[#331F32]">
-                                      {step.detail}
-                                    </p>
+                      <HighlightList>
+                        <ol className="space-y-2">
+                          {gsaData.howWeBuild.steps.map((step, idx) => {
+                            const Icon = BUILD_ICONS[idx] || Compass;
+                            const isActive = activeBuildIdx === idx;
+                            return (
+                              <li key={step.tag} className="relative">
+                                <span
+                                  className={`absolute -left-[22px] top-4 z-10 h-3 w-3 rounded-full border-2 border-[#F6FAF5] transition-colors ${
+                                    isActive ? 'bg-[#0F6A31]' : 'bg-[#0F6A31]/35'
+                                  }`}
+                                />
+                                <button
+                                  data-highlight-item
+                                  type="button"
+                                  aria-expanded={isActive}
+                                  onClick={() => setActiveBuildIdx(idx)}
+                                  className={`originkit-ease relative z-10 min-h-[44px] w-full rounded-2xl border px-4 py-2.5 text-left transition-colors ${
+                                    isActive
+                                      ? 'border-[#0F6A31]/40 bg-[#F6FAF5]/95'
+                                      : 'border-[#0F6A31]/12 bg-[#F6FAF5]/72 backdrop-blur-sm'
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="font-mono-label inline-flex items-center gap-1.5 text-xs font-medium text-[#0F6A31]">
+                                      <Icon className="h-3.5 w-3.5 stroke-[1.75]" />
+                                      {step.tag}
+                                    </span>
+                                    <span className="font-mono-label text-xs font-semibold tabular-nums text-[#2B4736]">
+                                      0{idx + 1}
+                                    </span>
                                   </div>
-                                </div>
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ol>
+                                  <div className="mt-0.5 text-base font-medium text-[#0B2315]">
+                                    {step.title}
+                                  </div>
+                                  <div className="originkit-accordion-grid" data-open={isActive}>
+                                    <div className="originkit-accordion-inner">
+                                      <p className="pt-1.5 text-xs leading-relaxed text-[#2B4736]">
+                                        {step.detail}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      </HighlightList>
                     </div>
                   </div>
                 </div>
 
-                {/* CHAPTER 05: PROJECTS / IMPACT — RollingCounter + BouncingDotTabs Showcase */}
+                {/* CHAPTER 05: PROJECTS / IMPACT — RollingCounter + Skiper ClipPathShowcase + BouncingDotTabs */}
                 <div
                   ref={(el) => {
                     chapterPanelRefs.current[4] = el;
@@ -824,22 +805,17 @@ export const GsaExperience: React.FC = () => {
                   className="pointer-events-none invisible absolute inset-x-0 mx-auto max-w-7xl px-6 opacity-0 outline-none lg:px-12"
                 >
                   <div className="pointer-events-auto max-w-xl">
-                    <span className="font-mono-label inline-flex items-center gap-2 text-xs font-semibold tracking-[0.04em] text-[#14532D]">
-                      <span className="h-2 w-2 rounded-full bg-[#C89B42]" />
-                      CHAPTER {gsaData.projectsImpact.chapterLabel} · INFRASTRUCTURE TRACK RECORD
-                    </span>
-                    <h2 className="mt-2.5 text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#1D0F1E] lg:text-[2.75rem]">
+                    <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#0B2315] lg:text-[2.75rem]">
                       Built for Decades{' '}
-                      <span className="italic font-medium text-[#14532D]">
+                      <span className="font-semibold text-[#0F6A31]">
                         Across Andhra Pradesh
                       </span>
                     </h2>
 
-                    {/* OriginKit Stats Strip with RollingCounter */}
-                    <div className="mt-4 grid grid-cols-4 divide-x divide-[#14532D]/15 rounded-2xl border border-[#14532D]/16 bg-[#F3F6EE]/90 px-4 py-3 backdrop-blur-md">
+                    <div className="mt-4 grid grid-cols-4 divide-x divide-[#0F6A31]/14 rounded-2xl border border-[#0F6A31]/16 bg-[#F6FAF5]/94 px-4 py-3 backdrop-blur-md">
                       {impactCounters.map((counter) => (
                         <div key={counter.id} className="px-3 first:pl-0 last:pr-0">
-                          <div className="font-serif-display text-3xl font-semibold text-[#14532D] lg:text-4xl">
+                          <div className="font-serif-display text-3xl font-medium text-[#0F6A31] lg:text-4xl">
                             <RollingCounter
                               value={counter.value}
                               suffix={counter.suffix}
@@ -847,56 +823,21 @@ export const GsaExperience: React.FC = () => {
                               reducedMotion={reducedMotion}
                             />
                           </div>
-                          <div className="mt-0.5 text-xs font-bold text-[#1D0F1E]">
+                          <div className="mt-0.5 text-xs font-medium text-[#0B2315]">
                             {counter.label}
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    {/* Concentric Showcase Frame + BouncingDotTabs */}
                     <div className="mt-4">
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.article
-                          key={activeProject.id}
-                          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 14 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -14 }}
-                          transition={{ duration: reducedMotion ? 0.01 : 0.24, ease: [0.32, 0.72, 0, 1] }}
-                          className="overflow-hidden rounded-2xl border border-[#C89B42]/70 bg-[#F3F6EE]/92 p-2 backdrop-blur-md"
-                        >
-                          <div className="relative h-52 w-full overflow-hidden rounded-lg outline-1 -outline-offset-1 outline-[oklch(0_0_0/0.1)]">
-                            <img
-                              src={activeProject.image}
-                              alt={activeProject.title}
-                              className="h-full w-full object-cover"
-                            />
-                            <div
-                              className="absolute inset-0"
-                              style={{
-                                background:
-                                  'linear-gradient(180deg, rgba(16,24,18,0.04) 28%, rgba(16,24,18,0.86) 100%)',
-                              }}
-                            />
-                            <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-3 text-[#F3F6EE]">
-                              <div>
-                                <span className="font-mono-label text-xs font-medium text-[#E8C170]">
-                                  {activeProject.region}
-                                </span>
-                                <h3 className="mt-0.5 text-xl font-medium leading-tight text-white">
-                                  {activeProject.title}
-                                </h3>
-                                <p className="mt-1 text-xs text-[#DCE6E0]">{activeProject.scope}</p>
-                              </div>
-                              <span className="font-mono-label shrink-0 rounded-full border border-white/25 bg-black/45 px-2.5 py-1 text-xs tabular-nums text-[#E8C170]">
-                                0{activeProjectIdx + 1} / 04
-                              </span>
-                            </div>
-                          </div>
-                        </motion.article>
-                      </AnimatePresence>
+                      <ClipPathShowcase
+                        project={activeProject}
+                        index={activeProjectIdx}
+                        total={gsaData.projectsImpact.showcase.length}
+                        reducedMotion={reducedMotion}
+                      />
 
-                      {/* Single-line BouncingDotTabs + Arrow Controls */}
                       <div className="mt-3 flex items-center justify-between gap-2">
                         <BouncingDotTabs
                           items={projectTabItems}
@@ -922,7 +863,7 @@ export const GsaExperience: React.FC = () => {
                               )
                             }
                             aria-label="Previous project"
-                            className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#14532D]/20 bg-[#F3F6EE]/90 text-[#1D0F1E] hover:border-[#14532D]"
+                            className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#0F6A31]/20 bg-[#F6FAF5]/92 text-[#0B2315] hover:border-[#0F6A31]"
                           >
                             <ArrowLeft className="h-4 w-4 stroke-[1.75]" />
                           </button>
@@ -934,7 +875,7 @@ export const GsaExperience: React.FC = () => {
                               )
                             }
                             aria-label="Next project"
-                            className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#14532D]/20 bg-[#F3F6EE]/90 text-[#1D0F1E] hover:border-[#14532D]"
+                            className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-[#0F6A31]/20 bg-[#F6FAF5]/92 text-[#0B2315] hover:border-[#0F6A31]"
                           >
                             <ArrowRight className="h-4 w-4 stroke-[1.75]" />
                           </button>
@@ -953,44 +894,40 @@ export const GsaExperience: React.FC = () => {
                   className="pointer-events-none invisible absolute inset-x-0 mx-auto max-w-7xl px-6 opacity-0 outline-none lg:px-12"
                 >
                   <div className="pointer-events-auto max-w-xl">
-                    <div className="glass-panel-dark space-y-4 rounded-2xl p-6 text-[#F7F9F4]">
-                      <span className="font-mono-label inline-flex items-center gap-2 text-xs font-medium tracking-[0.04em] text-[#E8C170]">
-                        <span className="h-2 w-2 rounded-full bg-[#C89B42]" />
-                        CHAPTER {gsaData.sustainability.chapterLabel} · SUSTAINABILITY &amp; TRUST
-                      </span>
-                      <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#F7F9F4] lg:text-[2.75rem]">
+                    <div className="glass-panel-dark space-y-4 rounded-2xl p-6 text-[#F6FAF5]">
+                      <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-[#F6FAF5] lg:text-[2.75rem]">
                         Rooted in{' '}
-                        <span className="italic font-medium text-[#E8C170]">
+                        <span className="font-semibold text-[#74D395]">
                           Engineering Integrity
                         </span>
                       </h2>
-                      <p className="text-sm leading-relaxed text-[#E6EEE9]">
+                      <p className="text-sm leading-relaxed text-[#E6F1EA]">
                         {gsaData.sustainability.commitment}
                       </p>
 
-                      <ul className="space-y-2 border-t border-white/12 pt-3 text-xs font-medium text-[#E6EEE9]">
+                      <ul className="space-y-2 border-t border-white/12 pt-3 text-xs text-[#CFE3D6]">
                         {gsaData.sustainability.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-2">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C89B42]" />
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#74D395]" />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
 
-                      <div className="rounded-xl border border-white/15 bg-black/35 p-4">
+                      <div className="rounded-xl border border-white/14 bg-black/30 p-4">
                         <div className="flex items-center justify-between border-b border-white/12 pb-2">
-                          <span className="font-mono-label text-xs font-medium text-[#E8C170]">
+                          <span className="font-mono-label text-xs font-medium text-[#A7E6BD]">
                             {currentTestimonial.source}
                           </span>
-                          <span className="font-mono-label text-xs tabular-nums text-[#DCE6E0]">
+                          <span className="font-mono-label text-xs tabular-nums text-[#CFE3D6]">
                             0{testimonialIdx + 1} / 0{gsaData.sustainability.testimonials.length}
                           </span>
                         </div>
-                        <blockquote className="mt-2.5 font-serif-display text-lg leading-relaxed text-[#F7F9F4]">
+                        <blockquote className="mt-2.5 font-serif-display text-lg leading-relaxed text-[#F6FAF5]">
                           {currentTestimonial.quote}
                         </blockquote>
                         <div className="mt-3 flex items-center justify-between">
-                          <span className="text-xs text-[#DCE6E0]">{currentTestimonial.context}</span>
+                          <span className="text-xs text-[#CFE3D6]">{currentTestimonial.context}</span>
                           <div className="flex gap-2">
                             <button
                               type="button"
@@ -1002,7 +939,7 @@ export const GsaExperience: React.FC = () => {
                                 )
                               }
                               aria-label="Previous statement"
-                              className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20"
+                              className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-white/24 bg-white/10 text-white hover:bg-white/20"
                             >
                               <ArrowLeft className="h-4 w-4 stroke-[1.75]" />
                             </button>
@@ -1014,7 +951,7 @@ export const GsaExperience: React.FC = () => {
                                 )
                               }
                               aria-label="Next statement"
-                              className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-white/20"
+                              className="press-tactile flex h-10 w-10 items-center justify-center rounded-full border border-white/24 bg-white/10 text-white hover:bg-white/20"
                             >
                               <ArrowRight className="h-4 w-4 stroke-[1.75]" />
                             </button>
@@ -1025,7 +962,7 @@ export const GsaExperience: React.FC = () => {
                   </div>
                 </div>
 
-                {/* CHAPTER 07: CONTACT & FOOTER — Scroll-Isolated + Rail Clearance */}
+                {/* CHAPTER 07: CONTACT & FOOTER */}
                 <div
                   ref={(el) => {
                     chapterPanelRefs.current[6] = el;
@@ -1041,17 +978,14 @@ export const GsaExperience: React.FC = () => {
               </div>
             </div>
           ) : (
-            /* MOBILE (<768px) LIGHTER FLOW WITH 720p VIDEO STAGE & ZERO 3D OVERLAY CLASH */
+            /* MOBILE (<768px) FLOW WITH CLEAN BOTANICAL SURFACES */
             <div className="pointer-events-auto mx-auto max-w-2xl space-y-6 px-4 pb-14 pt-24">
               <section id="chapter-mobile-1" className="glass-panel scroll-mt-24 rounded-2xl p-6">
-                <span className="font-mono-label text-xs font-semibold text-[#14532D]">
-                  01 · {gsaData.hero.eyebrow}
-                </span>
-                <h1 className="mt-2.5 text-3xl font-semibold leading-tight text-[#1D0F1E]">
+                <h1 className="text-3xl font-medium leading-tight text-[#0B2315]">
                   Engineering Excellence.{' '}
-                  <span className="italic font-medium text-[#14532D]">Structuring the Future.</span>
+                  <span className="font-semibold text-[#0F6A31]">Structuring the Future.</span>
                 </h1>
-                <p className="mt-3 text-sm leading-relaxed text-[#2D162C]">
+                <p className="mt-3 text-sm leading-relaxed text-[#2B4736]">
                   {gsaData.hero.subheadline}
                 </p>
 
@@ -1059,7 +993,7 @@ export const GsaExperience: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleJumpChapter(6)}
-                    className="press-tactile inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#14532D] px-5 text-sm font-semibold text-[#F3F6EE]"
+                    className="press-tactile inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0F6A31] px-5 text-sm font-medium text-[#F6FAF5]"
                   >
                     <span>{gsaData.hero.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4 stroke-[2]" />
@@ -1067,29 +1001,29 @@ export const GsaExperience: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleJumpChapter(2)}
-                    className="press-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#14532D]/25 bg-white/85 px-5 text-sm font-semibold text-[#1D0F1E]"
+                    className="press-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#0F6A31]/22 bg-white px-5 text-sm font-medium text-[#0B2315]"
                   >
                     Explore 9 Disciplines
                   </button>
                 </div>
 
-                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#1D0F1E]/12 pt-3 text-xs text-[#1D0F1E]">
+                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#0F6A31]/12 pt-3 text-xs text-[#2B4736]">
                   {gsaData.hero.isoBadges.map((b, idx) => {
                     const Icon = ISO_ICONS[idx] || ShieldCheck;
                     return (
                       <li key={b} className="font-mono-label inline-flex items-center gap-1.5 text-xs">
-                        <Icon className="h-3.5 w-3.5 text-[#14532D]" />
+                        <Icon className="h-3.5 w-3.5 text-[#0F6A31]" />
                         {b}
                       </li>
                     );
                   })}
                 </ul>
 
-                <div className="mt-2.5 flex items-center justify-between text-xs text-[#331F32]">
-                  <span className="font-medium">Vijayawada HQ &amp; Challapalli</span>
+                <div className="mt-2.5 flex items-center justify-between text-xs text-[#2B4736]">
+                  <span className="font-medium text-[#0B2315]">Vijayawada HQ &amp; Challapalli</span>
                   <a
                     href={`tel:${gsaData.company.contact.phones[0].tel}`}
-                    className="font-mono-label inline-flex min-h-[44px] items-center font-semibold text-[#14532D] hover:underline"
+                    className="font-mono-label inline-flex min-h-[44px] items-center font-semibold text-[#0F6A31] hover:underline"
                   >
                     +91 89784 67555
                   </a>
@@ -1097,13 +1031,9 @@ export const GsaExperience: React.FC = () => {
               </section>
 
               <section id="chapter-mobile-2" className="glass-panel scroll-mt-24 rounded-2xl p-6">
-                <span className="font-mono-label text-xs font-semibold text-[#14532D]">
-                  02 · CERTIFIED TRUST
-                </span>
-                <h2 className="mt-2 text-2xl font-semibold text-[#1D0F1E]">
+                <h2 className="text-2xl font-medium text-[#0B2315]">
                   Triple-Certified{' '}
-                  <span className="italic font-medium text-[#14532D]">Discipline</span> Across Every
-                  Site
+                  <span className="font-semibold text-[#0F6A31]">Discipline</span> Across Every Site
                 </h2>
                 <div className="mt-4">
                   <BouncingDotTabs
@@ -1117,32 +1047,29 @@ export const GsaExperience: React.FC = () => {
                     ariaLabel="ISO standard selector"
                   />
                 </div>
-                <div className="mt-3 rounded-xl border border-[#14532D]/12 bg-white/88 p-4">
-                  <div className="flex items-baseline justify-between border-b border-[#1D0F1E]/10 pb-2">
-                    <span className="font-mono-label text-xs font-semibold text-[#14532D]">
+                <div className="mt-3 rounded-xl border border-[#0F6A31]/14 bg-white p-4">
+                  <div className="flex items-baseline justify-between border-b border-[#0F6A31]/10 pb-2">
+                    <span className="font-mono-label text-xs font-medium text-[#0F6A31]">
                       {gsaData.certifiedTrust.rings[activeIsoIdx].code} —{' '}
                       {gsaData.certifiedTrust.rings[activeIsoIdx].pillar.toUpperCase()}
                     </span>
-                    <span className="font-serif-display text-2xl font-semibold tabular-nums text-[#14532D]">
+                    <span className="font-serif-display text-2xl font-medium tabular-nums text-[#0F6A31]">
                       {gsaData.certifiedTrust.rings[activeIsoIdx].metricValue}
                     </span>
                   </div>
-                  <div className="mt-2 text-base font-semibold text-[#1D0F1E]">
+                  <div className="mt-2 text-base font-medium text-[#0B2315]">
                     {gsaData.certifiedTrust.rings[activeIsoIdx].headline}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#331F32]">
+                  <p className="mt-1 text-xs leading-relaxed text-[#2B4736]">
                     {gsaData.certifiedTrust.rings[activeIsoIdx].description}
                   </p>
                 </div>
               </section>
 
               <section id="chapter-mobile-3" className="glass-panel scroll-mt-24 rounded-2xl p-6">
-                <span className="font-mono-label text-xs font-semibold text-[#14532D]">
-                  03 · 9 SERVICES
-                </span>
-                <h2 className="mt-2 text-2xl font-semibold text-[#1D0F1E]">
+                <h2 className="text-2xl font-medium text-[#0B2315]">
                   Nine Integrated{' '}
-                  <span className="italic font-medium text-[#14532D]">Engineering</span> Disciplines
+                  <span className="font-semibold text-[#0F6A31]">Engineering</span> Disciplines
                 </h2>
                 <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
                   {gsaData.services.items.map((service) => (
@@ -1150,20 +1077,20 @@ export const GsaExperience: React.FC = () => {
                       key={service.id}
                       type="button"
                       onClick={() => setSelectedService(service)}
-                      className="press-tactile flex min-h-[72px] w-full items-start justify-between gap-3 rounded-xl border border-[#14532D]/14 bg-white/88 p-4 text-left"
+                      className="press-tactile flex min-h-[72px] w-full items-start justify-between gap-3 rounded-xl border border-[#0F6A31]/14 bg-white p-4 text-left"
                     >
                       <div>
-                        <span className="font-mono-label text-xs font-semibold text-[#785412]">
+                        <span className="font-mono-label text-xs font-medium text-[#0F6A31]">
                           {service.code}
                         </span>
-                        <div className="mt-0.5 text-sm font-semibold text-[#1D0F1E]">
+                        <div className="mt-0.5 text-sm font-medium text-[#0B2315]">
                           {service.title}
                         </div>
-                        <p className="mt-1 text-xs leading-relaxed text-[#331F32]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#2B4736]">
                           {service.shortDesc}
                         </p>
                       </div>
-                      <span className="inline-flex min-h-[44px] shrink-0 items-center gap-0.5 text-xs font-semibold text-[#14532D]">
+                      <span className="inline-flex min-h-[44px] shrink-0 items-center gap-0.5 text-xs font-medium text-[#0F6A31]">
                         Scope
                         <ChevronRight className="h-4 w-4 stroke-[2]" />
                       </span>
@@ -1173,48 +1100,42 @@ export const GsaExperience: React.FC = () => {
               </section>
 
               <section id="chapter-mobile-4" className="glass-panel scroll-mt-24 rounded-2xl p-6">
-                <span className="font-mono-label text-xs font-semibold text-[#14532D]">
-                  04 · HOW WE BUILD
-                </span>
-                <h2 className="mt-2 text-2xl font-semibold text-[#1D0F1E]">
-                  <span className="italic font-medium text-[#14532D]">From Blueprint</span> Datum to
+                <h2 className="text-2xl font-medium text-[#0B2315]">
+                  <span className="font-semibold text-[#0F6A31]">From Blueprint</span> Datum to
                   Handover
                 </h2>
                 <ol className="mt-4 space-y-2.5">
                   {gsaData.howWeBuild.steps.map((step) => (
                     <li
                       key={step.tag}
-                      className="rounded-xl border border-[#14532D]/12 bg-white/88 p-3.5"
+                      className="rounded-xl border border-[#0F6A31]/12 bg-white p-3.5"
                     >
-                      <span className="font-mono-label text-xs font-semibold text-[#785412]">
+                      <span className="font-mono-label text-xs font-medium text-[#0F6A31]">
                         {step.tag}
                       </span>
-                      <div className="mt-1 text-sm font-semibold text-[#1D0F1E]">{step.title}</div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#331F32]">{step.detail}</p>
+                      <div className="mt-1 text-sm font-medium text-[#0B2315]">{step.title}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-[#2B4736]">{step.detail}</p>
                     </li>
                   ))}
                 </ol>
               </section>
 
               <section id="chapter-mobile-5" className="glass-panel scroll-mt-24 rounded-2xl p-6">
-                <span className="font-mono-label text-xs font-semibold text-[#14532D]">
-                  05 · PROJECTS &amp; IMPACT
-                </span>
-                <h2 className="mt-2 text-2xl font-semibold text-[#1D0F1E]">
+                <h2 className="text-2xl font-medium text-[#0B2315]">
                   Built for Decades{' '}
-                  <span className="italic font-medium text-[#14532D]">Across Andhra Pradesh</span>
+                  <span className="font-semibold text-[#0F6A31]">Across Andhra Pradesh</span>
                 </h2>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {impactCounters.map((counter) => (
                     <div
                       key={counter.id}
-                      className="rounded-xl border border-[#14532D]/12 bg-white/90 p-3.5"
+                      className="rounded-xl border border-[#0F6A31]/12 bg-white p-3.5"
                     >
-                      <div className="font-serif-display text-2xl font-semibold tabular-nums text-[#14532D]">
+                      <div className="font-serif-display text-2xl font-medium tabular-nums text-[#0F6A31]">
                         {counter.value}
                         {counter.suffix}
                       </div>
-                      <div className="text-xs font-semibold text-[#1D0F1E]">{counter.label}</div>
+                      <div className="text-xs font-medium text-[#0B2315]">{counter.label}</div>
                     </div>
                   ))}
                 </div>
@@ -1222,7 +1143,7 @@ export const GsaExperience: React.FC = () => {
                   {gsaData.projectsImpact.showcase.map((item) => (
                     <div
                       key={item.id}
-                      className="overflow-hidden rounded-2xl border border-[#14532D]/12 bg-white/90 p-2"
+                      className="overflow-hidden rounded-2xl border border-[#0F6A31]/12 bg-white p-2"
                     >
                       <img
                         src={item.image}
@@ -1230,9 +1151,9 @@ export const GsaExperience: React.FC = () => {
                         className="h-40 w-full rounded-lg object-cover outline-1 -outline-offset-1 outline-[oklch(0_0_0/0.1)]"
                       />
                       <div className="p-2.5">
-                        <div className="text-sm font-semibold text-[#1D0F1E]">{item.title}</div>
-                        <div className="text-xs font-medium text-[#785412]">{item.region}</div>
-                        <p className="mt-1 text-xs text-[#331F32]">{item.scope}</p>
+                        <div className="text-sm font-medium text-[#0B2315]">{item.title}</div>
+                        <div className="text-xs font-medium text-[#0F6A31]">{item.region}</div>
+                        <p className="mt-1 text-xs text-[#2B4736]">{item.scope}</p>
                       </div>
                     </div>
                   ))}
@@ -1241,34 +1162,31 @@ export const GsaExperience: React.FC = () => {
 
               <section
                 id="chapter-mobile-6"
-                className="glass-panel-dark scroll-mt-24 rounded-2xl p-6 text-[#F3F6EE]"
+                className="glass-panel-dark scroll-mt-24 rounded-2xl p-6 text-[#F6FAF5]"
               >
-                <span className="font-mono-label text-xs font-medium text-[#E8C170]">
-                  06 · SUSTAINABILITY
-                </span>
-                <h2 className="mt-2 text-2xl font-semibold text-[#F7F9F4]">
+                <h2 className="text-2xl font-medium text-[#F6FAF5]">
                   Rooted in{' '}
-                  <span className="italic font-medium text-[#E8C170]">Engineering Integrity</span>
+                  <span className="font-semibold text-[#74D395]">Engineering Integrity</span>
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#E6EEE9]">
+                <p className="mt-2 text-sm leading-relaxed text-[#E6F1EA]">
                   {gsaData.sustainability.commitment}
                 </p>
-                <ul className="mt-3 space-y-1.5 border-t border-white/12 pt-3 text-xs text-[#DCE6E0]">
+                <ul className="mt-3 space-y-1.5 border-t border-white/12 pt-3 text-xs text-[#CFE3D6]">
                   {gsaData.sustainability.highlights.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <div className="mt-4 rounded-xl border border-white/15 bg-black/35 p-4">
-                  <div className="flex items-center justify-between text-xs text-[#E8C170]">
+                <div className="mt-4 rounded-xl border border-white/14 bg-black/30 p-4">
+                  <div className="flex items-center justify-between text-xs text-[#A7E6BD]">
                     <span className="font-mono-label">{currentTestimonial.source}</span>
-                    <span className="font-mono-label tabular-nums text-[#DCE6E0]">
+                    <span className="font-mono-label tabular-nums text-[#CFE3D6]">
                       0{testimonialIdx + 1} / 0{gsaData.sustainability.testimonials.length}
                     </span>
                   </div>
-                  <blockquote className="mt-2 font-serif-display text-base leading-relaxed text-[#F7F9F4]">
+                  <blockquote className="mt-2 font-serif-display text-base leading-relaxed text-[#F6FAF5]">
                     {currentTestimonial.quote}
                   </blockquote>
-                  <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[#DCE6E0]">
+                  <div className="mt-3 flex items-center justify-between gap-2 text-xs text-[#CFE3D6]">
                     <span>{currentTestimonial.context}</span>
                     <div className="flex shrink-0 gap-2">
                       <button
@@ -1281,7 +1199,7 @@ export const GsaExperience: React.FC = () => {
                           )
                         }
                         aria-label="Previous statement"
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/24"
                       >
                         <ArrowLeft className="h-4 w-4 stroke-[1.75]" />
                       </button>
@@ -1293,7 +1211,7 @@ export const GsaExperience: React.FC = () => {
                           )
                         }
                         aria-label="Next statement"
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/24"
                       >
                         <ArrowRight className="h-4 w-4 stroke-[1.75]" />
                       </button>

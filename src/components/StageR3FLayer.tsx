@@ -30,26 +30,26 @@ function createServiceCardTexture(code: string, title: string, isSelected: boole
   canvas.height = 340;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    // Card glass plate background
-    ctx.fillStyle = isSelected ? '#14532D' : 'rgba(243, 246, 238, 0.94)';
+    // Card glass plate background matching logo porcelain & emerald
+    ctx.fillStyle = isSelected ? '#0F6A31' : 'rgba(246, 250, 245, 0.95)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle inset border
-    ctx.strokeStyle = isSelected ? '#C89B42' : 'rgba(20, 83, 45, 0.35)';
+    // Architectural hairline frame
+    ctx.strokeStyle = isSelected ? '#A7E6BD' : 'rgba(15, 106, 49, 0.28)';
     ctx.lineWidth = isSelected ? 6 : 3;
     ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
 
     // Top discipline code label
-    ctx.fillStyle = isSelected ? '#E0B457' : '#785412';
+    ctx.fillStyle = isSelected ? '#A7E6BD' : '#0F6A31';
     ctx.font = 'bold 24px monospace';
     ctx.fillText(code, 26, 56);
 
     // Horizontal hairline divider
-    ctx.fillStyle = isSelected ? 'rgba(224, 180, 87, 0.4)' : 'rgba(20, 83, 45, 0.18)';
+    ctx.fillStyle = isSelected ? 'rgba(167, 230, 189, 0.4)' : 'rgba(15, 106, 49, 0.16)';
     ctx.fillRect(26, 76, canvas.width - 52, 2);
 
     // Wrapped title text
-    ctx.fillStyle = isSelected ? '#F3F6EE' : '#1D0F1E';
+    ctx.fillStyle = isSelected ? '#F6FAF5' : '#0B2315';
     ctx.font = '600 25px sans-serif';
     const words = title.split(' ');
     let line = '';
@@ -69,7 +69,7 @@ function createServiceCardTexture(code: string, title: string, isSelected: boole
     }
 
     // Bottom architectural stamp
-    ctx.fillStyle = isSelected ? 'rgba(243, 246, 238, 0.72)' : 'rgba(85, 59, 82, 0.72)';
+    ctx.fillStyle = isSelected ? 'rgba(246, 250, 245, 0.78)' : 'rgba(43, 71, 54, 0.72)';
     ctx.font = '500 16px monospace';
     ctx.fillText('GSA · INSPECT', 26, canvas.height - 32);
   }
@@ -159,9 +159,9 @@ const SceneContent: React.FC<SceneContentProps> = ({
   const glassEdgeMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: '#E8EFE2',
+        color: '#E2EFE7',
         roughness: 0.16,
-        metalness: 0.1,
+        metalness: 0.08,
         transmission: 0.55,
         thickness: 0.35,
         clearcoat: 1,
@@ -174,11 +174,11 @@ const SceneContent: React.FC<SceneContentProps> = ({
   const brassMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#C89B42',
-        emissive: '#8B651D',
-        emissiveIntensity: 0.32,
-        metalness: 0.86,
-        roughness: 0.24,
+        color: '#B5893E',
+        emissive: '#6D5020',
+        emissiveIntensity: 0.25,
+        metalness: 0.82,
+        roughness: 0.26,
       }),
     []
   );
@@ -386,10 +386,10 @@ const SceneContent: React.FC<SceneContentProps> = ({
             <bufferAttribute attach="attributes-position" args={[particlePositions, 3]} />
           </bufferGeometry>
           <pointsMaterial
-            size={activeChapter >= 5 ? 0.05 : 0.04}
-            color="#E0B457"
+            size={activeChapter >= 5 ? 0.045 : 0.036}
+            color="#A7E6BD"
             transparent
-            opacity={0.62}
+            opacity={0.55}
             sizeAttenuation
           />
         </points>
