@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
+import { Geist, Newsreader } from 'next/font/google';
 import gsaData from '@/data/gsa.json';
 import './globals.css';
 
 const newsreader = Newsreader({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: ['normal'],
   variable: '--font-newsreader',
   display: 'swap',
 });
@@ -13,12 +13,6 @@ const newsreader = Newsreader({
 const geist = Geist({
   subsets: ['latin'],
   variable: '--font-geist',
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
   display: 'swap',
 });
 
@@ -96,14 +90,11 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${geist.variable} ${geistMono.variable}`}
-    >
+    <html lang="en" className={`${newsreader.variable} ${geist.variable}`}>
       <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#14532D] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-[#0F6A31] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F6FAF5]"
         >
           Skip to main content
         </a>

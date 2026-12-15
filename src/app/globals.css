@@ -2,18 +2,21 @@
 
 :root {
   --bg-porcelain: #f6faf5;
-  --bg-mist: #e7f2ea;
+  --bg-mist: #e5f1e8;
   --brand-emerald: #0f6a31;
   --brand-emerald-deep: #0a4d23;
   --brand-emerald-bright: #168743;
   --ink-canopy: #0b2315;
-  --ink-canopy-muted: #2b4736;
-  --ink-earth: #6d5020;
-  --accent-bronze: #b5893e;
-  --surface-light: rgba(246, 250, 245, 0.9);
-  --surface-dark: rgba(8, 22, 14, 0.9);
-  --hairline-light: rgba(15, 106, 49, 0.14);
-  --hairline-dark: rgba(255, 255, 255, 0.14);
+  --ink-canopy-muted: #244030;
+  --surface-light: rgba(246, 250, 245, 0.92);
+  --surface-dark: rgba(8, 22, 14, 0.92);
+  --hairline-light: rgba(15, 106, 49, 0.16);
+  --hairline-dark: rgba(246, 250, 245, 0.16);
+
+  /* Strict 3-size body hierarchy (hero display & nav wordmark exempt per DemoLab spec) */
+  --text-h2: clamp(1.75rem, min(2.9vw, 4.4dvh), 2.65rem);
+  --text-body: clamp(0.9375rem, min(1.05vw, 1.85dvh), 1.0625rem);
+  --text-meta: clamp(0.8125rem, min(0.85vw, 1.5dvh), 0.875rem);
 }
 
 @layer base {
@@ -24,7 +27,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     accent-color: var(--brand-emerald);
-    scrollbar-color: rgba(15, 106, 49, 0.45) var(--bg-porcelain);
+    scrollbar-color: rgba(15, 106, 49, 0.42) var(--bg-porcelain);
     scrollbar-width: thin;
   }
 
@@ -37,7 +40,7 @@
 
   ::selection {
     background-color: var(--brand-emerald);
-    color: #ffffff;
+    color: #f6faf5;
   }
 
   ::-webkit-scrollbar {
@@ -79,8 +82,8 @@
   font-family: var(--font-newsreader), Georgia, serif;
 }
 
-.font-mono-label {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+/* Uses Geist + tabular numerals per DemoLab 2-font rule (never a 3rd mono UI font) */
+.font-tabular {
   font-variant-numeric: tabular-nums;
 }
 
@@ -88,7 +91,33 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Unsloppified quiet botanical surfaces — surface depth + hairline, zero glow noise */
+/* DemoLab 16:9 shared overscan cover stage (position fixed, avoids sticky HiDPI clip bugs) */
+.stage-169-overscan {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(108vw, calc(108dvh * 16 / 9));
+  height: max(108dvh, calc(108vw * 9 / 16));
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+
+.type-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.type-body {
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+.type-meta {
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+
 .glass-panel {
   background: var(--surface-light);
   backdrop-filter: blur(16px);
@@ -104,7 +133,7 @@
 }
 
 .dark-scrollbar {
-  scrollbar-color: rgba(134, 239, 172, 0.28) transparent;
+  scrollbar-color: rgba(116, 211, 149, 0.3) transparent;
   scrollbar-width: thin;
 }
 
@@ -117,11 +146,10 @@
 }
 
 .dark-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(246, 250, 245, 0.28);
   border-radius: 999px;
 }
 
-/* OriginKit motion easing + CSS accordion */
 .originkit-ease {
   transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -130,8 +158,8 @@
   display: grid;
   grid-template-rows: 0fr;
   transition:
-    grid-template-rows 260ms cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 220ms ease;
+    grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
   opacity: 0;
 }
 
@@ -151,26 +179,26 @@
 
 .press-tactile {
   transition-property: transform, background-color, border-color, color, opacity;
-  transition-duration: 200ms;
-  transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .press-tactile:active {
   transform: scale(0.96);
 }
 
-/* Vengeance UI CAD Corner Button — crisp 4-corner drafting brackets */
+/* Vengeance UI CAD Corner Button */
 .cad-corner-wrap {
   position: relative;
   display: inline-flex;
   padding: 5px;
   border-radius: 999px;
-  transition: background-color 0.25s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cad-corner-wrap:has(.cad-corner-btn:hover),
 .cad-corner-wrap:has(.cad-corner-btn:focus-visible) {
-  background-color: rgba(15, 106, 49, 0.06);
+  background-color: rgba(15, 106, 49, 0.08);
 }
 
 .cad-tick {
@@ -180,10 +208,10 @@
   border-color: #0f6a31;
   border-style: solid;
   border-width: 0;
-  opacity: 0.35;
+  opacity: 0.45;
   transition:
-    opacity 0.22s ease,
-    transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+    opacity 0.2s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -193,25 +221,13 @@
 .cad-tick-bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; border-bottom-left-radius: 4px; transition-delay: 120ms; }
 
 .cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-tl,
-.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-tl {
-  opacity: 1;
-  transform: translate(-2px, -2px);
-}
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-tl { opacity: 1; transform: translate(-2px, -2px); }
 .cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-tr,
-.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-tr {
-  opacity: 1;
-  transform: translate(2px, -2px);
-}
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-tr { opacity: 1; transform: translate(2px, -2px); }
 .cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-br,
-.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-br {
-  opacity: 1;
-  transform: translate(2px, 2px);
-}
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-br { opacity: 1; transform: translate(2px, 2px); }
 .cad-corner-wrap:has(.cad-corner-btn:hover) .cad-tick-bl,
-.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-bl {
-  opacity: 1;
-  transform: translate(-2px, 2px);
-}
+.cad-corner-wrap:has(.cad-corner-btn:focus-visible) .cad-tick-bl { opacity: 1; transform: translate(-2px, 2px); }
 
 /* Lenis smooth scroll */
 html.lenis,

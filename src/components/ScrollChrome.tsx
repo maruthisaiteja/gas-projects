@@ -4,8 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import gsaData from '@/data/gsa.json';
-import { ScrollProgressOutline } from './originkit/ScrollProgressOutline';
-import { TextRoll } from './skiper/TextRoll';
 
 interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
@@ -58,150 +56,73 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   );
 };
 
-export const CustomCursor: React.FC<{ enabled: boolean }> = ({ enabled }) => {
-  const [visible, setVisible] = useState(false);
-  const [hoveringInteractive, setHoveringInteractive] = useState(false);
-  const initializedRef = useRef(false);
-  const cursorX = useMotionValue(0);
-  const cursorY = useMotionValue(0);
-  const ringX = useSpring(cursorX, { stiffness: 320, damping: 28 });
-  const ringY = useSpring(cursorY, { stiffness: 320, damping: 28 });
-
-  useEffect(() => {
-    if (!enabled) return;
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    if (isTouch) return;
-
-    const onMove = (e: PointerEvent) => {
-      if (!initializedRef.current) {
-        initializedRef.current = true;
-        cursorX.jump(e.clientX);
-        cursorY.jump(e.clientY);
-        ringX.jump(e.clientX);
-        ringY.jump(e.clientY);
-      } else {
-        cursorX.set(e.clientX);
-        cursorY.set(e.clientY);
-      }
-      setVisible(true);
-      const target = e.target as HTMLElement | null;
-      const interactive = Boolean(
-        target?.closest('a, button, input, select, textarea, [role="button"]')
-      );
-      setHoveringInteractive(interactive);
-    };
-    const onLeave = () => setVisible(false);
-
-    window.addEventListener('pointermove', onMove, { passive: true });
-    document.addEventListener('mouseleave', onLeave);
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      document.removeEventListener('mouseleave', onLeave);
-    };
-  }, [enabled, cursorX, cursorY, ringX, ringY]);
-
-  if (!enabled || !visible) return null;
-
-  return (
-    <div className="pointer-events-none fixed inset-0 z-[100] hidden lg:block" aria-hidden="true">
-      <motion.div
-        style={{ x: ringX, y: ringY, translateX: '-50%', translateY: '-50%' }}
-        animate={{
-          scale: hoveringInteractive ? 1.45 : 1,
-          borderColor: hoveringInteractive ? '#0F6A31' : 'rgba(15, 106, 49, 0.4)',
-        }}
-        transition={{ duration: 0.16, ease: [0.32, 0.72, 0, 1] }}
-        className="fixed left-0 top-0 h-7 w-7 rounded-full border-[1.5px]"
-      />
-      <motion.div
-        style={{ x: cursorX, y: cursorY, translateX: '-50%', translateY: '-50%' }}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#0F6A31]"
-      />
-    </div>
-  );
-};
-
-interface StickyNavProps {
-  activeChapter: number;
-  onJumpChapter: (chapterIdx: number) => void;
-  reducedMotion?: boolean;
-}
-
 export const CHAPTER_LABELS = [
-  'Hero',
+  'Overview',
   'Certified Trust',
-  'Services',
-  'How We Build',
-  'Projects',
-  'Sustainability',
-  'Contact',
+  'Engineering Disciplines',
+  'Execution Process',
+  'Track Record & Integrity',
+  'Project Desk',
 ];
 
+interface StickyNavProps {
+  activeBeat: number;
+  visible: boolean;
+  onJumpBeat: (beatIdx: number) => void;
+  reducedMotion?: boolean;
+  isMobile?: boolean;
+}
+
 /**
- * Vengeance UI SpotlightNavbar + Skiper UI TextRoll + Logo-Harmonized Porcelain/Canopy Drawer
+ * DemoLab Minimal Corner Chrome:
+ * - Completely hidden at p = 0 on desktop cover so title card stays unobstructed
+ * - Reveals cleanly as a bar-free corner header once scrolling begins (wordmark left + actions right)
  */
 export const StickyNav: React.FC<StickyNavProps> = ({
-  activeChapter,
-  onJumpChapter,
+  activeBeat,
+  visible,
+  onJumpBeat,
   reducedMotion = false,
+  isMobile = false,
 }) => {
-  const isNight = activeChapter >= 6;
-  const [menuOpen, setMenuOpen] = useState(false);
-  const pillRef = useRef<HTMLDivElement | null>(null);
+  const isNight = activeBeat >= 5;
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!drawerOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') setDrawerOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [menuOpen]);
+  }, [drawerOpen]);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion || !pillRef.current) return;
-    const rect = pillRef.current.getBoundingClientRect();
-    pillRef.current.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
+  const handleSelectBeat = (idx: number) => {
+    setDrawerOpen(false);
+    onJumpBeat(idx);
   };
 
-  const handlePointerLeave = () => {
-    pillRef.current?.style.setProperty('--spotlight-x', '-999px');
-  };
-
-  const handleSelectChapter = (idx: number) => {
-    setMenuOpen(false);
-    onJumpChapter(idx);
-  };
+  const showChrome = isMobile || visible;
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 px-4 pt-3 sm:px-6 lg:px-10">
-      <div
-        ref={pillRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        style={{ '--spotlight-x': '-999px' } as React.CSSProperties}
-        className={`relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 overflow-hidden rounded-full px-4 transition-colors duration-300 sm:px-6 ${
-          isNight
-            ? 'border border-white/16 bg-[#08160E]/97 text-[#F6FAF5] backdrop-blur-xl'
-            : 'border border-[#0F6A31]/16 bg-[#F6FAF5]/97 text-[#0B2315] backdrop-blur-xl'
-        }`}
-      >
-        {/* Vengeance UI CSS-tracked pointer spotlight hairline shimmer */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full opacity-90"
-          style={{
-            background: isNight
-              ? 'radial-gradient(150px circle at var(--spotlight-x) 100%, rgba(116, 211, 149, 0.14), transparent 72%)'
-              : 'radial-gradient(150px circle at var(--spotlight-x) 100%, rgba(15, 106, 49, 0.1), transparent 72%)',
-          }}
-        />
-
+    <header
+      className={`fixed left-0 right-0 top-0 z-50 px-5 pt-4 transition-opacity duration-300 sm:px-8 lg:px-12 ${
+        showChrome ? 'opacity-100' : 'pointer-events-none opacity-0'
+      }`}
+      aria-hidden={!showChrome}
+      {...(!showChrome ? { inert: true as unknown as boolean } : {})}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        {/* Top-Left Brand Wordmark Anchor */}
         <button
           type="button"
-          onClick={() => handleSelectChapter(0)}
-          className="relative z-10 flex min-h-[44px] items-center rounded-full py-1 pr-2 text-left"
-          aria-label="GSA PROJECTS Home"
+          onClick={() => handleSelectBeat(0)}
+          className={`inline-flex min-h-[44px] items-center rounded-full border px-3.5 py-1.5 transition-colors ${
+            isNight
+              ? 'border-white/18 bg-[#08160E] text-[#F6FAF5]'
+              : 'border-[#0F6A31]/16 bg-[#F6FAF5] text-[#0B2315]'
+          }`}
+          aria-label="GSA PROJECTS Return to Top"
         >
           <img
             src={isNight ? gsaData.company.logoLight : gsaData.company.logo}
@@ -210,125 +131,87 @@ export const StickyNav: React.FC<StickyNavProps> = ({
           />
         </button>
 
-        {/* Desktop (lg+) Navigation with OriginKit capsule + Skiper TextRoll */}
-        <nav className="relative z-10 hidden items-center gap-1 lg:flex" aria-label="Chapter Navigation">
-          {CHAPTER_LABELS.map((label, idx) => {
-            const chNum = idx + 1;
-            const active = activeChapter === chNum;
-            return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => handleSelectChapter(idx)}
-                aria-current={active ? 'page' : undefined}
-                className={`originkit-ease relative flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium tracking-tight transition-colors duration-200 ${
-                  active
-                    ? isNight
-                      ? 'text-[#F6FAF5]'
-                      : 'text-[#0F6A31]'
-                    : isNight
-                      ? 'text-[#CFE3D6] hover:text-white'
-                      : 'text-[#2B4736] hover:text-[#0B2315]'
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ duration: 0.26, ease: [0.32, 0.72, 0, 1] }}
-                    className={`absolute inset-0 rounded-full ${
-                      isNight
-                        ? 'border border-[#74D395]/35 bg-[#0F6A31]/35'
-                        : 'border border-[#0F6A31]/18 bg-[#E2EFE7]'
-                    }`}
-                  />
-                )}
-                <span className="relative z-10">
-                  <TextRoll reducedMotion={reducedMotion}>{label}</TextRoll>
-                </span>
-              </button>
-            );
-          })}
-        </nav>
+        {/* Top-Right Clean Action Corner (Menu Drawer + Primary Get a Quote CTA) */}
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen((o) => !o)}
+            aria-expanded={drawerOpen}
+            aria-controls="chapter-drawer-menu"
+            aria-label={drawerOpen ? 'Close navigation drawer' : 'Open navigation drawer'}
+            className={`press-tactile inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-full border px-3.5 text-sm font-medium transition-colors sm:px-4 ${
+              isNight
+                ? 'border-white/22 bg-[#08160E] text-[#F6FAF5] hover:bg-[#0F6A31]'
+                : 'border-[#0F6A31]/20 bg-[#F6FAF5] text-[#0B2315] hover:border-[#0F6A31]'
+            }`}
+          >
+            {drawerOpen ? (
+              <X className="h-4 w-4 shrink-0 stroke-[2]" />
+            ) : (
+              <Menu className="h-4 w-4 shrink-0 stroke-[2]" />
+            )}
+            <span className="hidden sm:inline">{drawerOpen ? 'Close' : 'Chapters'}</span>
+          </button>
 
-        <div className="relative z-10 flex items-center gap-2">
           <MagneticButton
             type="button"
             reducedMotion={reducedMotion}
-            onClick={() => handleSelectChapter(6)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F6A31] px-4 py-2 text-xs font-medium text-[#F6FAF5] transition-colors hover:bg-[#0A4D23]"
+            onClick={() => handleSelectBeat(5)}
+            className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F6A31] px-5 py-2 text-sm font-medium text-[#F6FAF5] transition-colors hover:bg-[#0A4D23]"
           >
             <span>{gsaData.hero.ctaLabel}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 stroke-[2]" />
+            <ArrowUpRight className="h-4 w-4 stroke-[2]" />
           </MagneticButton>
-
-          {/* Mobile & Tablet (<1024px) Drawer Toggle */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((o) => !o)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-chapter-drawer"
-            aria-label={menuOpen ? 'Close chapter menu' : 'Open chapter menu'}
-            className={`flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
-              isNight
-                ? 'border-white/22 bg-white/10 text-[#F6FAF5] hover:bg-white/20'
-                : 'border-[#0F6A31]/20 bg-white text-[#0B2315] hover:bg-[#E2EFE7]'
-            }`}
-          >
-            {menuOpen ? <X className="h-4 w-4 stroke-[2]" /> : <Menu className="h-4 w-4 stroke-[2]" />}
-          </button>
         </div>
       </div>
 
-      {/* Opaque Mobile & Tablet Navigation Drawer */}
+      {/* Clean Compact Slide-Down Navigation Sheet (avoids obstructing center stage) */}
       <AnimatePresence initial={false}>
-        {menuOpen && (
+        {drawerOpen && (
           <motion.div
-            id="mobile-chapter-drawer"
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.98 }}
+            id="chapter-drawer-menu"
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
-            className={`mx-auto mt-2 max-w-md rounded-2xl p-3 shadow-2xl lg:hidden ${
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className={`ml-auto mt-2.5 w-full max-w-xs rounded-2xl p-3 shadow-2xl ${
               isNight
                 ? 'border border-white/18 bg-[#08160E] text-[#F6FAF5]'
                 : 'border border-[#0F6A31]/18 bg-[#F6FAF5] text-[#0B2315]'
             }`}
           >
-            <div className="grid gap-1" role="menu">
+            <nav className="grid gap-1" aria-label="Chapter directory">
               {CHAPTER_LABELS.map((label, idx) => {
-                const chNum = idx + 1;
-                const active = activeChapter === chNum;
+                const active = activeBeat === idx;
                 return (
                   <button
                     key={label}
-                    role="menuitem"
                     type="button"
-                    onClick={() => handleSelectChapter(idx)}
-                    className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 py-2 text-left text-sm font-medium transition-colors ${
+                    onClick={() => handleSelectBeat(idx)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-[44px] w-full items-center justify-between rounded-xl px-4 py-2 text-left text-sm font-medium transition-colors ${
                       active
                         ? 'bg-[#0F6A31] text-[#F6FAF5]'
                         : isNight
                           ? 'text-[#CFE3D6] hover:bg-white/10'
-                          : 'text-[#0B2315] hover:bg-[#E2EFE7]'
+                          : 'text-[#0B2315] hover:bg-[#E5F1E8]'
                     }`}
                   >
                     <span>{label}</span>
-                    <span className="font-mono-label text-xs tabular-nums opacity-75">
-                      0{chNum}
-                    </span>
                   </button>
                 );
               })}
-            </div>
+            </nav>
+
             <div
-              className={`mt-2.5 flex items-center justify-between border-t pt-2.5 text-xs ${
-                isNight ? 'border-white/15 text-[#CFE3D6]' : 'border-[#0F6A31]/14 text-[#2B4736]'
+              className={`mt-2.5 flex items-center justify-between border-t pt-2.5 text-sm ${
+                isNight ? 'border-white/14 text-[#CFE3D6]' : 'border-[#0F6A31]/14 text-[#244030]'
               }`}
             >
-              <span>Vijayawada HQ &amp; Challapalli</span>
+              <span>Direct line</span>
               <a
                 href={`tel:${gsaData.company.contact.phones[0].tel}`}
-                className={`font-mono-label inline-flex min-h-[40px] items-center gap-1.5 font-semibold ${
+                className={`font-tabular inline-flex min-h-[40px] items-center gap-1.5 font-medium ${
                   isNight ? 'text-[#86EFAC]' : 'text-[#0F6A31]'
                 }`}
               >
@@ -340,26 +223,5 @@ export const StickyNav: React.FC<StickyNavProps> = ({
         )}
       </AnimatePresence>
     </header>
-  );
-};
-
-interface ScrollChromeProps {
-  activeChapter: number;
-  onJumpChapter: (chapterIdx: number) => void;
-  progressBarRef: React.RefObject<HTMLDivElement | null>;
-}
-
-export const ScrollChrome: React.FC<ScrollChromeProps> = ({
-  activeChapter,
-  onJumpChapter,
-  progressBarRef,
-}) => {
-  return (
-    <ScrollProgressOutline
-      activeChapter={activeChapter}
-      labels={CHAPTER_LABELS}
-      onJumpChapter={onJumpChapter}
-      progressBarRef={progressBarRef}
-    />
   );
 };

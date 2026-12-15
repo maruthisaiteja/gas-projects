@@ -50,7 +50,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
   };
 
   const buildMailtoUrl = () => {
-    const subject = `Project Inquiry: ${projectType} — ${name || 'GSA Projects Website'}`;
+    const subject = `Project Inquiry: ${projectType} - ${name || 'GSA Projects Website'}`;
     const body = [
       `Name: ${name}`,
       `Phone: ${phone}`,
@@ -106,7 +106,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
         setStatus({
           type: 'success',
           text: opened
-            ? 'Inquiry logged and WhatsApp project brief opened.'
+            ? 'Inquiry logged and WhatsApp brief opened.'
             : 'Inquiry logged. Open the direct WhatsApp link below.',
           whatsappHref: waHref,
         });
@@ -123,31 +123,28 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 text-[#F6FAF5] xl:gap-5 xl:pr-20">
+    <div className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 text-[#F6FAF5]">
       <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-5">
-        {/* Left: Consolidated Deep-Canopy Architectural Office Panel */}
-        <div className="glass-panel-dark flex flex-col justify-between rounded-2xl p-5 lg:col-span-5">
+        {/* Left: Consolidated Nocturnal Office Desk */}
+        <div className="glass-panel-dark flex flex-col justify-between rounded-2xl p-5 lg:col-span-5 lg:p-6">
           <div>
-            <h2 className="text-3xl font-medium tracking-tight text-[#F6FAF5] xl:text-4xl">
-              Start a Project{' '}
-              <span className="font-semibold text-[#74D395]">Conversation</span>
+            <h2 className="type-h2 font-medium text-[#F6FAF5]">
+              Start a Project <span className="font-semibold text-[#74D395]">Conversation</span>
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#CFE3D6]">
-              {gsaData.contactSection.subtitle}
-            </p>
+            <p className="type-body mt-2.5 text-[#CFE3D6]">{gsaData.contactSection.subtitle}</p>
           </div>
 
-          <div className="mt-4 space-y-3 border-t border-white/12 pt-4">
+          <div className="mt-4 space-y-3 border-t border-white/14 pt-4">
             {gsaData.company.contact.offices.map((office) => (
               <div key={office.id} className="space-y-0.5">
-                <div className="flex items-center gap-2 text-xs font-medium text-[#A7E6BD]">
+                <div className="type-meta flex items-center gap-2 font-medium text-[#A7E6BD]">
                   <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.75]" />
                   <span>{office.name}</span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#E6F1EA]">{office.address}</p>
+                <p className="type-meta text-[#E6F1EA]">{office.address}</p>
                 <a
                   href={`tel:${office.phone.replace(/\s+/g, '')}`}
-                  className="font-mono-label inline-flex min-h-[38px] items-center text-xs font-medium text-[#86EFAC] hover:underline"
+                  className="type-meta font-tabular inline-flex min-h-[40px] items-center font-medium text-[#86EFAC] hover:underline"
                 >
                   {office.phone}
                 </a>
@@ -155,7 +152,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
             ))}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/12 pt-3 text-xs text-[#CFE3D6]">
+          <div className="type-meta mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/14 pt-3 text-[#CFE3D6]">
             <span className="inline-flex min-h-[40px] items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 shrink-0 text-[#A7E6BD] stroke-[1.75]" />
               {gsaData.company.hours.weekdays}
@@ -181,19 +178,16 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
           </div>
         </div>
 
-        {/* Right: Deep-Canopy Architectural Inquiry Form */}
+        {/* Right: Clean Architectural Inquiry Form */}
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="glass-panel-dark flex flex-col justify-between rounded-2xl p-5 lg:col-span-7"
+          className="glass-panel-dark flex flex-col justify-between rounded-2xl p-5 lg:col-span-7 lg:p-6"
         >
           <div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="ch7-name"
-                  className="block text-xs font-medium text-[#E6F1EA]"
-                >
+                <label htmlFor="ch7-name" className="type-meta block font-medium text-[#E6F1EA]">
                   Name or organization <span className="text-[#74D395]">*</span>
                 </label>
                 <input
@@ -208,24 +202,21 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
                   aria-invalid={Boolean(fieldErrors.name)}
                   aria-describedby={fieldErrors.name ? 'ch7-name-error' : undefined}
                   placeholder="Your name or company"
-                  className={`mt-1.5 h-11 w-full rounded-xl border bg-black/35 px-3.5 text-sm text-white placeholder:text-white/45 transition-colors ${
+                  className={`type-body mt-1.5 h-11 w-full rounded-xl border bg-black/35 px-3.5 text-[#F6FAF5] placeholder:text-[#CFE3D6]/50 transition-colors ${
                     fieldErrors.name
                       ? 'border-red-400 focus:border-red-300'
                       : 'border-white/20 focus:border-[#74D395]'
                   }`}
                 />
                 {fieldErrors.name && (
-                  <p id="ch7-name-error" role="alert" className="mt-1 text-xs text-red-300">
+                  <p id="ch7-name-error" role="alert" className="type-meta mt-1 text-red-300">
                     {fieldErrors.name}
                   </p>
                 )}
               </div>
 
               <div>
-                <label
-                  htmlFor="ch7-phone"
-                  className="block text-xs font-medium text-[#E6F1EA]"
-                >
+                <label htmlFor="ch7-phone" className="type-meta block font-medium text-[#E6F1EA]">
                   Phone or WhatsApp <span className="text-[#74D395]">*</span>
                 </label>
                 <input
@@ -240,14 +231,14 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
                   aria-invalid={Boolean(fieldErrors.phone)}
                   aria-describedby={fieldErrors.phone ? 'ch7-phone-error' : undefined}
                   placeholder="+91 98XXX XXXXX"
-                  className={`mt-1.5 h-11 w-full rounded-xl border bg-black/35 px-3.5 text-sm text-white placeholder:text-white/45 transition-colors ${
+                  className={`type-body mt-1.5 h-11 w-full rounded-xl border bg-black/35 px-3.5 text-[#F6FAF5] placeholder:text-[#CFE3D6]/50 transition-colors ${
                     fieldErrors.phone
                       ? 'border-red-400 focus:border-red-300'
                       : 'border-white/20 focus:border-[#74D395]'
                   }`}
                 />
                 {fieldErrors.phone && (
-                  <p id="ch7-phone-error" role="alert" className="mt-1 text-xs text-red-300">
+                  <p id="ch7-phone-error" role="alert" className="type-meta mt-1 text-red-300">
                     {fieldErrors.phone}
                   </p>
                 )}
@@ -255,20 +246,17 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
             </div>
 
             <div className="mt-4">
-              <label
-                htmlFor="ch7-type"
-                className="block text-xs font-medium text-[#E6F1EA]"
-              >
+              <label htmlFor="ch7-type" className="type-meta block font-medium text-[#E6F1EA]">
                 Project discipline
               </label>
               <select
                 id="ch7-type"
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value)}
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/20 bg-[#0B1C12] px-3.5 text-sm text-white transition-colors focus:border-[#74D395]"
+                className="type-body mt-1.5 h-11 w-full rounded-xl border border-white/20 bg-[#0B1C12] px-3.5 text-[#F6FAF5] transition-colors focus:border-[#74D395]"
               >
                 {gsaData.contactSection.projectTypes.map((opt) => (
-                  <option key={opt} value={opt} className="bg-[#0B1C12] text-white">
+                  <option key={opt} value={opt} className="bg-[#0B1C12] text-[#F6FAF5]">
                     {opt}
                   </option>
                 ))}
@@ -276,10 +264,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
             </div>
 
             <div className="mt-4">
-              <label
-                htmlFor="ch7-msg"
-                className="block text-xs font-medium text-[#E6F1EA]"
-              >
+              <label htmlFor="ch7-msg" className="type-meta block font-medium text-[#E6F1EA]">
                 Site location and scope
               </label>
               <textarea
@@ -288,7 +273,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Location in Andhra Pradesh, approximate span or machinery requirement"
-                className="dark-scrollbar mt-1.5 min-h-[76px] w-full rounded-xl border border-white/20 bg-black/35 px-3.5 py-2 text-sm text-white placeholder:text-white/45 transition-colors focus:border-[#74D395] xl:min-h-[92px]"
+                className="type-body dark-scrollbar mt-1.5 min-h-[76px] w-full rounded-xl border border-white/20 bg-black/35 px-3.5 py-2 text-[#F6FAF5] placeholder:text-[#CFE3D6]/50 transition-colors focus:border-[#74D395] xl:min-h-[92px]"
               />
             </div>
 
@@ -296,9 +281,9 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
               <div
                 role="status"
                 aria-live="polite"
-                className={`mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-xs ${
+                className={`type-meta mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 ${
                   status.type === 'error'
-                    ? 'border-red-400/50 bg-red-950/55 text-red-100'
+                    ? 'border-red-400/50 bg-red-950/60 text-red-100'
                     : 'border-emerald-400/45 bg-emerald-950/60 text-emerald-100'
                 }`}
               >
@@ -315,10 +300,10 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
                     href={status.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-medium text-white hover:bg-white/20"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-medium text-[#F6FAF5] hover:bg-white/20"
                   >
                     <span>Open WhatsApp</span>
-                    <ExternalLink className="h-3 w-3" />
+                    <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
               </div>
@@ -329,7 +314,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
             <button
               type="submit"
               disabled={submitting}
-              className="press-tactile inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#0F6A31] px-5 text-sm font-medium text-white hover:bg-[#168743] disabled:opacity-60"
+              className="press-tactile type-meta inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0F6A31] px-5 font-medium text-[#F6FAF5] hover:bg-[#168743] disabled:opacity-60 sm:w-auto sm:flex-1"
             >
               <MessageCircle className="h-4 w-4 shrink-0 stroke-[1.75]" />
               <span>{submitting ? 'Sending...' : 'Send via WhatsApp'}</span>
@@ -337,7 +322,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
 
             <a
               href={buildMailtoUrl()}
-              className="press-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-white/22 bg-white/10 px-4 text-xs font-medium text-white hover:bg-white/20"
+              className="press-tactile type-meta inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/22 bg-white/10 px-4 font-medium text-[#F6FAF5] hover:bg-white/20 sm:flex-none"
             >
               <Mail className="h-3.5 w-3.5 shrink-0 stroke-[1.75]" />
               <span>Email Desk</span>
@@ -345,7 +330,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
 
             <a
               href={`tel:${gsaData.company.contact.phones[0].tel}`}
-              className="press-tactile inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-white/22 bg-white/10 px-4 text-xs font-medium text-white hover:bg-white/20"
+              className="press-tactile type-meta inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/22 bg-white/10 px-4 font-medium text-[#F6FAF5] hover:bg-white/20"
             >
               <Phone className="h-3.5 w-3.5 shrink-0 stroke-[1.75]" />
               <span>Call</span>
@@ -354,8 +339,8 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
         </form>
       </div>
 
-      {/* Grounded Editorial Site Footer */}
-      <footer className="flex flex-col justify-between gap-3 border-t border-white/14 pt-4 text-xs text-[#CFE3D6] sm:flex-row sm:items-center">
+      {/* Grounded Footer */}
+      <footer className="type-meta flex flex-col justify-between gap-3 border-t border-white/16 pt-4 text-[#CFE3D6] sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-4">
           <img
             src={gsaData.company.logoLight}
@@ -364,7 +349,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
           />
           <div>
             <div className="font-medium text-[#F6FAF5]">{gsaData.company.certificationLine}</div>
-            <div className="font-mono-label mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[#CFE3D6]">
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[#CFE3D6]">
               <a
                 href={`mailto:${gsaData.company.contact.emails[0]}`}
                 className="inline-flex min-h-[36px] items-center hover:text-[#A7E6BD] hover:underline"
@@ -381,7 +366,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
             </div>
           </div>
         </div>
-        <div className="font-mono-label text-xs text-[#CFE3D6]">
+        <div className="font-tabular text-[#CFE3D6]">
           Vijayawada HQ · Challapalli Branch · Est. 2015
         </div>
       </footer>
