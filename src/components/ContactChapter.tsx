@@ -123,13 +123,14 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col justify-between gap-4 text-[#F6FAF5]">
+    <div className="mx-auto flex w-full max-w-5xl flex-col justify-between gap-4 text-[#F6FAF5]">
       <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-5">
         {/* Left: Consolidated Nocturnal Office Desk */}
         <div className="glass-panel-dark flex flex-col justify-between rounded-2xl p-5 lg:col-span-5 lg:p-6">
           <div>
             <h2 className="type-h2 font-medium text-[#F6FAF5]">
-              Start a Project <span className="font-semibold text-[#74D395]">Conversation</span>
+              Start a Project{' '}
+              <span className="font-semibold italic text-[#74D395]">Conversation</span>
             </h2>
             <p className="type-body mt-2.5 text-[#CFE3D6]">{gsaData.contactSection.subtitle}</p>
           </div>
@@ -138,7 +139,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
             {gsaData.company.contact.offices.map((office) => (
               <div key={office.id} className="space-y-0.5">
                 <div className="type-meta flex items-center gap-2 font-medium text-[#A7E6BD]">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.75]" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 stroke-[1.5]" />
                   <span>{office.name}</span>
                 </div>
                 <p className="type-meta text-[#E6F1EA]">{office.address}</p>
@@ -154,7 +155,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
 
           <div className="type-meta mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/14 pt-3 text-[#CFE3D6]">
             <span className="inline-flex min-h-[40px] items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-[#A7E6BD] stroke-[1.75]" />
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#D4A95B] stroke-[1.5]" />
               {gsaData.company.hours.weekdays}
             </span>
             <a
@@ -273,7 +274,7 @@ export const ContactChapter: React.FC<ContactChapterProps> = ({ preselectedType 
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Location in Andhra Pradesh, approximate span or machinery requirement"
-                className="type-body dark-scrollbar mt-1.5 min-h-[76px] w-full rounded-xl border border-white/20 bg-black/35 px-3.5 py-2 text-[#F6FAF5] placeholder:text-[#CFE3D6]/50 transition-colors focus:border-[#74D395] xl:min-h-[92px]"
+                className="type-body dark-scrollbar mt-1.5 min-h-[76px] w-full resize-none rounded-xl border border-white/20 bg-black/35 px-3.5 py-2 text-[#F6FAF5] placeholder:text-[#CFE3D6]/50 transition-colors focus:border-[#74D395] xl:min-h-[92px]"
               />
             </div>
 

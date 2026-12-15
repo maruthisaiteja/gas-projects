@@ -40,7 +40,7 @@ export const ClipPathShowcase: React.FC<ClipPathShowcaseProps> = ({
             : { opacity: 0, clipPath: 'inset(8% 0 8% 0 round 12px)' }
         }
         transition={{ duration: reducedMotion ? 0.01 : 0.34, ease: [0.22, 1, 0.36, 1] }}
-        className="overflow-hidden rounded-2xl border border-[#0F6A31]/16 bg-[#F6FAF5]/95 p-2"
+        className="glass-panel overflow-hidden rounded-2xl p-2"
       >
         <div className="relative h-52 w-full overflow-hidden rounded-lg outline-1 -outline-offset-1 outline-[oklch(0_0_0/0.1)]">
           <motion.img
@@ -61,7 +61,7 @@ export const ClipPathShowcase: React.FC<ClipPathShowcaseProps> = ({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-3.5 top-3.5 h-3 w-3 border-r border-t border-white/40"
+            className="pointer-events-none absolute right-3.5 top-3.5 h-3.5 w-3.5 border-r-[1.5px] border-t-[1.5px] border-[#D4A95B]/80"
           />
 
           <motion.div

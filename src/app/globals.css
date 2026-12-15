@@ -6,15 +6,17 @@
   --brand-emerald: #0f6a31;
   --brand-emerald-deep: #0a4d23;
   --brand-emerald-bright: #168743;
+  --accent-brass: #b5893e;
+  --accent-brass-soft: rgba(181, 137, 62, 0.24);
   --ink-canopy: #0b2315;
   --ink-canopy-muted: #244030;
-  --surface-light: rgba(246, 250, 245, 0.92);
-  --surface-dark: rgba(8, 22, 14, 0.92);
+  --surface-light: rgba(246, 250, 245, 0.94);
+  --surface-dark: rgba(8, 22, 14, 0.94);
   --hairline-light: rgba(15, 106, 49, 0.16);
   --hairline-dark: rgba(246, 250, 245, 0.16);
 
   /* Strict 3-size body hierarchy (hero display & nav wordmark exempt per DemoLab spec) */
-  --text-h2: clamp(1.75rem, min(2.9vw, 4.4dvh), 2.65rem);
+  --text-h2: clamp(1.8rem, min(3vw, 4.5dvh), 2.75rem);
   --text-body: clamp(0.9375rem, min(1.05vw, 1.85dvh), 1.0625rem);
   --text-meta: clamp(0.8125rem, min(0.85vw, 1.5dvh), 0.875rem);
 }
@@ -36,6 +38,14 @@
     background-color: var(--bg-porcelain);
     color: var(--ink-canopy);
     overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="tab"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
   }
 
   ::selection {
@@ -120,9 +130,12 @@
 
 .glass-panel {
   background: var(--surface-light);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--hairline-light);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.72) inset,
+    0 16px 36px -14px rgba(11, 35, 21, 0.14),
+    0 2px 6px -1px rgba(11, 35, 21, 0.06);
 }
 
 .glass-panel-dark {
@@ -130,6 +143,40 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--hairline-dark);
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.55);
+}
+
+/* 21st.dev + Vengeance Spotlight Navbar radial sheen (zero React re-renders) */
+.spotlight-dock {
+  position: relative;
+  overflow: hidden;
+  --spotlight-x: 50%;
+}
+
+.spotlight-dock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    96px circle at var(--spotlight-x) 50%,
+    rgba(15, 106, 49, 0.11),
+    transparent 75%
+  );
+}
+
+.spotlight-dock:hover::before {
+  opacity: 1;
+}
+
+.spotlight-dock[data-night="true"]::before {
+  background: radial-gradient(
+    96px circle at var(--spotlight-x) 50%,
+    rgba(116, 211, 149, 0.16),
+    transparent 75%
+  );
 }
 
 .dark-scrollbar {

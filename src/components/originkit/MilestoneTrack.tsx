@@ -32,8 +32,11 @@ export const MilestoneTrack: React.FC<MilestoneTrackProps> = ({ total, activeInd
         />
       </svg>
       <div
-        className="originkit-ease absolute inset-x-0 top-0 mx-auto h-full w-[2.5px] origin-top rounded-full bg-[#0F6A31] transition-transform duration-300"
-        style={{ transform: `scaleY(${ratio})` }}
+        className="originkit-ease absolute inset-x-0 top-0 mx-auto h-full w-[2.5px] origin-top rounded-full transition-transform duration-300"
+        style={{
+          transform: `scaleY(${ratio})`,
+          background: 'linear-gradient(180deg, #B5893E 0%, #0F6A31 100%)',
+        }}
       />
     </div>
   );
